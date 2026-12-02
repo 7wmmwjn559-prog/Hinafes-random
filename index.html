@@ -26,7 +26,7 @@
       overflow-x: hidden;
     }
     body.shake-screen {
-      animation: screenShake 0.48s cubic-bezier(.36,.07,.19,.97) both;
+      animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
     }
     .container {
       max-width: 660px;
@@ -75,38 +75,6 @@
       margin-bottom: 7px;
       display: block;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .choice-btn {
-      background: #0b101e;
-      border: 2px solid var(--border);
-      color: var(--muted);
-      border-radius: 12px;
-      padding: 11px 8px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-    .choice-btn.active {
-      border-color: var(--gold);
-      color: #fff;
-      background: rgba(251, 191, 36, 0.14);
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
-    }
-    .choice-btn small {
-      display: block;
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .choice-btn.active small { color: #fde68a; }
-
     .box {
       background: #0b101e;
       border: 1px solid var(--border);
@@ -184,7 +152,7 @@
       cursor: pointer;
     }
 
-    /* スロットマシン筐体（1画面に収まるコンパクト設計） */
+    /* スロットマシン筐体 */
     .cabinet {
       background: linear-gradient(180deg, #17203a 0%, #0b101e 100%);
       border: 2px solid #334670;
@@ -230,9 +198,7 @@
       padding: 10px;
       margin-bottom: 12px;
     }
-    .band {
-      margin-bottom: 8px;
-    }
+    .band { margin-bottom: 8px; }
     .band:last-child { margin-bottom: 0; }
     .band-label {
       font-size: 0.72rem;
@@ -245,10 +211,7 @@
     .c-trio { color: var(--cyan); }
     .c-multi { color: #f472b6; }
 
-    .reel-row {
-      display: grid;
-      gap: 6px;
-    }
+    .reel-row { display: grid; gap: 6px; }
     .reel-row.cols-1 { grid-template-columns: 1fr; max-width: 220px; margin: 0 auto; }
     .reel-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
     .reel-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
@@ -319,10 +282,7 @@
       border-radius: 3px;
     }
 
-    .lever-area {
-      display: flex;
-      gap: 8px;
-    }
+    .lever-area { display: flex; gap: 8px; }
     .btn-lever {
       flex: 2;
       background: linear-gradient(135deg, #ff2a85, #e11d48);
@@ -358,7 +318,7 @@
       display: none;
     }
 
-    /* パチンコ演出オーバーレイ（文字の「ブゥン…」なし） */
+    /* パチンコ演出オーバーレイ */
     #pachinkoOverlay {
       position: fixed;
       inset: 0;
@@ -373,40 +333,50 @@
       background: #000 !important;
       animation: none !important;
     }
-    #pachinkoOverlay.lv1 { background: radial-gradient(circle, rgba(220,38,38,0.65) 0%, rgba(0,0,0,0.88) 80%); animation: flashRed 0.2s infinite alternate; }
-    #pachinkoOverlay.lv2 { background: radial-gradient(circle, rgba(245,158,11,0.75) 0%, rgba(0,0,0,0.9) 80%); animation: flashGold 0.16s infinite alternate; }
-    #pachinkoOverlay.lv3 { background: radial-gradient(circle, rgba(255,0,128,0.7) 0%, rgba(0,0,0,0.92) 80%); animation: flashRainbow 0.12s infinite; }
-    #pachinkoOverlay.lv4 { background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,0,102,0.85) 45%, rgba(0,0,0,0.96) 85%); animation: flashRainbow 0.09s infinite; }
+    #pachinkoOverlay.lv1 { background: radial-gradient(circle, rgba(220,38,38,0.68) 0%, rgba(0,0,0,0.88) 80%); animation: flashRed 0.18s infinite alternate; }
+    #pachinkoOverlay.lv2 { background: radial-gradient(circle, rgba(245,158,11,0.78) 0%, rgba(0,0,0,0.9) 80%); animation: flashGold 0.14s infinite alternate; }
+    #pachinkoOverlay.lv3 { background: radial-gradient(circle, rgba(255,0,128,0.75) 0%, rgba(0,0,0,0.92) 80%); animation: flashRainbow 0.11s infinite; }
+    #pachinkoOverlay.lv4 { background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,0,102,0.88) 45%, rgba(0,0,0,0.96) 85%); animation: flashRainbow 0.08s infinite; }
 
     .cutin-banner {
       width: 100%;
-      padding: 24px 12px;
+      padding: 26px 12px;
       text-align: center;
       border-top: 4px solid #fff;
       border-bottom: 4px solid #fff;
-      box-shadow: 0 0 60px rgba(255,255,255,0.9);
-      animation: zoomCutin 0.32s cubic-bezier(0.17, 0.89, 0.32, 1.28);
+      box-shadow: 0 0 60px rgba(255,255,255,0.95);
+      animation: zoomCutin 0.28s cubic-bezier(0.17, 0.89, 0.32, 1.28);
     }
     .lv1 .cutin-banner { background: linear-gradient(90deg, #991b1b, #ef4444, #991b1b); }
     .lv2 .cutin-banner { background: linear-gradient(90deg, #b45309, #fbbf24, #fef08a, #fbbf24, #b45309); }
     .lv3 .cutin-banner, .lv4 .cutin-banner {
       background: linear-gradient(90deg, #ff0055, #ff9900, #ffee00, #00dd77, #0099ff, #aa00ff, #ff0055);
       background-size: 200% auto;
-      animation: rainbowSlide 0.45s linear infinite, zoomCutin 0.32s cubic-bezier(0.17, 0.89, 0.32, 1.28);
+      animation: rainbowSlide 0.4s linear infinite, zoomCutin 0.28s cubic-bezier(0.17, 0.89, 0.32, 1.28);
     }
-    .cutin-sub { font-size: 0.95rem; font-weight: 900; color: #fff; text-shadow: 0 2px 4px #000; letter-spacing: 0.14em; }
-    .lv2 .cutin-sub { color: #000; text-shadow: 0 0 6px #fff; }
-    .cutin-main { font-size: 2.1rem; font-weight: 900; color: #fff; text-shadow: 0 3px 0 #000, 0 0 22px #ff0055, 0 0 40px #fbbf24; margin: 4px 0; }
+    .cutin-main {
+      font-size: 2.35rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 3px 0 #000, 0 0 24px #ff0055, 0 0 42px #fbbf24;
+      margin-bottom: 6px;
+    }
+    .lv2 .cutin-main { color: #000; text-shadow: 0 0 10px #fff; }
     .rainbow-solo {
-      font-size: 2.5rem;
+      font-size: 2.7rem;
       background: linear-gradient(90deg, #ff2a85, #fbbf24, #34d399, #38bdf8, #c084fc, #ff2a85);
       background-size: 250% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 18px #fff);
-      animation: rainbowSlide 0.35s linear infinite;
+      filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 22px #fff);
+      animation: rainbowSlide 0.3s linear infinite;
     }
-    .cutin-name { font-size: 1.55rem; font-weight: 900; color: #fef08a; text-shadow: 0 2px 6px #000; }
+    .cutin-name {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 2px 6px #000;
+    }
 
     /* 結果一覧画面 */
     .result-show-card {
@@ -466,21 +436,21 @@
     @keyframes rainbowBorder { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
     @keyframes rainbowSlide { 0% { background-position: 0% center; } 100% { background-position: 250% center; } }
     @keyframes zoomCutin { 0% { transform: scale(0.25) skewX(-18deg); opacity: 0; } 100% { transform: scale(1) skewX(0deg); opacity: 1; } }
-    @keyframes flashRed { from { background-color: rgba(220,38,38,0.25); } to { background-color: rgba(220,38,38,0.6); } }
-    @keyframes flashGold { from { background-color: rgba(245,158,11,0.25); } to { background-color: rgba(251,191,36,0.65); } }
+    @keyframes flashRed { from { background-color: rgba(220,38,38,0.25); } to { background-color: rgba(220,38,38,0.65); } }
+    @keyframes flashGold { from { background-color: rgba(245,158,11,0.25); } to { background-color: rgba(251,191,36,0.7); } }
     @keyframes flashRainbow {
-      0% { background-color: rgba(255,0,85,0.45); }
-      33% { background-color: rgba(255,220,0,0.45); }
-      66% { background-color: rgba(0,220,255,0.45); }
-      100% { background-color: rgba(180,0,255,0.45); }
+      0% { background-color: rgba(255,0,85,0.5); }
+      33% { background-color: rgba(255,220,0,0.5); }
+      66% { background-color: rgba(0,220,255,0.5); }
+      100% { background-color: rgba(180,0,255,0.5); }
     }
     @keyframes screenShake {
       0%, 100% { transform: translate(0, 0); }
-      15% { transform: translate(-8px, -6px); }
-      30% { transform: translate(8px, 6px); }
-      45% { transform: translate(-7px, 5px); }
-      60% { transform: translate(7px, -5px); }
-      75% { transform: translate(-4px, 3px); }
+      15% { transform: translate(-9px, -7px); }
+      30% { transform: translate(9px, 7px); }
+      45% { transform: translate(-8px, 6px); }
+      60% { transform: translate(8px, -6px); }
+      75% { transform: translate(-5px, 4px); }
     }
   </style>
 </head>
@@ -499,20 +469,8 @@
     <!-- 画面1：設定画面 -->
     <section class="screen active" id="screenSetup">
       <div class="card">
-        <span class="label">① 抽選方法を選択</span>
-        <div class="grid-2">
-          <button type="button" class="choice-btn active" data-mode="ALL4">
-            全4公演を1回ずつ抽選
-            <small>1日目1回目→2日目2回目まで進行</small>
-          </button>
-          <button type="button" class="choice-btn" data-mode="SINGLE">
-            1公演ずつ順番に抽選
-            <small>1回ごとに確定→次へ進める</small>
-          </button>
-        </div>
-
         <div class="box">
-          <span class="label" style="margin-bottom:0;">② 推しメン設定（当選で激アツ演出）</span>
+          <span class="label" style="margin-bottom:0;">① 推しメン設定（当選で演出）</span>
           <select id="oshiSelect">
             <option value="">推しを設定しない</option>
           </select>
@@ -520,7 +478,7 @@
 
         <div class="box">
           <div class="row-between">
-            <span class="label" style="margin-bottom:0;">③ 自分も抽選に入る</span>
+            <span class="label" style="margin-bottom:0;">② 自分も抽選に入る</span>
             <label class="switch">
               <input type="checkbox" id="includeMeCheck" />
               <span class="slider"></span>
@@ -529,7 +487,7 @@
           <input type="text" id="myNameInput" placeholder="あなたの名前（例：〇〇）" maxlength="15" disabled />
         </div>
 
-        <div class="box" style="margin-bottom:12px;">
+        <div class="box" style="margin-bottom:14px;">
           <div class="row-between">
             <span style="font-size:0.82rem;font-weight:700;">全4公演を通じて同じメンバーが重複当選しない</span>
             <label class="switch">
@@ -543,7 +501,7 @@
       </div>
     </section>
 
-    <!-- 画面2：1台スロットマシン画面（スクロール不要で1回ずつ進行） -->
+    <!-- 画面2：1台スロットマシン画面 -->
     <section class="screen" id="screenSlot">
       <div class="cabinet">
         <div class="cabinet-top">
@@ -587,8 +545,8 @@
       <div class="card" id="resultListCard"></div>
 
       <div class="bottom-nav">
-        <button type="button" class="btn-sub" id="backToSlotBtn">🎰 スロット画面に戻る</button>
-        <button type="button" class="btn-sub" id="restartSetupBtn">⚙ 最初から設定し直す</button>
+        <button type="button" class="btn-go" id="redrawBtn" style="margin-top:0;">↺ 再抽選</button>
+        <button type="button" class="btn-sub" id="restartSetupBtn">⚙ 設定変更</button>
       </div>
     </section>
   </div>
@@ -669,13 +627,14 @@
     ];
 
     const SHOWS = [
-      { title: "1日目 1回目公演", multiLabel: "カルテット（5名）", multiCount: 5, unitType: "quartet" },
-      { title: "1日目 2回目公演", multiLabel: "クインテット（4名）", multiCount: 4, unitType: "quintet" },
-      { title: "2日目 1回目公演", multiLabel: "クインテット（4名）", multiCount: 4, unitType: "quintet" },
-      { title: "2日目 2回目公演", multiLabel: "カルテット（5名）", multiCount: 5, unitType: "quartet" }
+      { title: "1日目 1回目公演", confirmText: "カルテット確定！", multiLabel: "カルテット（5名）", multiCount: 5, unitType: "quartet" },
+      { title: "1日目 2回目公演", confirmText: "クインテット確定！", multiLabel: "クインテット（4名）", multiCount: 4, unitType: "quintet" },
+      { title: "2日目 1回目公演", confirmText: "クインテット確定！", multiLabel: "クインテット（4名）", multiCount: 4, unitType: "quintet" },
+      { title: "2日目 2回目公演", confirmText: "カルテット確定！", multiLabel: "カルテット（5名）", multiCount: 5, unitType: "quartet" }
     ];
 
-    class PachinkoAudio {
+    // 歪み・高域フラッシュ・重低音を重ねたドギツイ音響エンジン
+    class ImpactFlashAudio {
       constructor() {
         this.ctx = null;
         this.enabled = true;
@@ -689,6 +648,16 @@
           if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
         } catch (e) {}
       }
+      makeDistortionCurve(amount = 220) {
+        const samples = 44100;
+        const curve = new Float32Array(samples);
+        const deg = Math.PI / 180;
+        for (let i = 0; i < samples; i++) {
+          const x = (i * 2) / samples - 1;
+          curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
+        }
+        return curve;
+      }
       playTick() {
         if (!this.enabled) return;
         this.init();
@@ -696,113 +665,151 @@
         const now = this.ctx.currentTime;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(640 + Math.random() * 260, now);
-        gain.gain.setValueAtTime(0.055, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        osc.type = "square";
+        osc.frequency.setValueAtTime(720 + Math.random() * 280, now);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.04);
+        osc.stop(now + 0.035);
       }
       playStop(isLast) {
         if (!this.enabled) return;
         this.init();
         if (!this.ctx) return;
         const now = this.ctx.currentTime;
-        const notes = isLast ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 987.77];
+        const notes = isLast ? [587.33, 783.99, 987.77, 1174.66] : [740, 1108.73];
         notes.forEach((freq, i) => {
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, now + i * 0.045);
-          gain.gain.setValueAtTime(0.15, now + i * 0.045);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.22);
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq, now + i * 0.04);
+          gain.gain.setValueAtTime(0.14, now + i * 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.04 + 0.2);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
-          osc.start(now + i * 0.045);
-          osc.stop(now + i * 0.045 + 0.22);
+          osc.start(now + i * 0.04);
+          osc.stop(now + i * 0.04 + 0.2);
         });
       }
-      playBuunSound() {
+      playLowDrop() {
         if (!this.enabled) return;
         this.init();
         if (!this.ctx) return;
         const now = this.ctx.currentTime;
         const osc = this.ctx.createOscillator();
-        const filter = this.ctx.createBiquadFilter();
         const gain = this.ctx.createGain();
         osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(75, now);
-        osc.frequency.linearRampToValueAtTime(52, now + 0.85);
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(220, now);
-        gain.gain.setValueAtTime(0.01, now);
-        gain.gain.linearRampToValueAtTime(0.36, now + 0.18);
+        osc.frequency.setValueAtTime(110, now);
+        osc.frequency.exponentialRampToValueAtTime(32, now + 0.85);
+        gain.gain.setValueAtTime(0.42, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
-        osc.connect(filter);
-        filter.connect(gain);
+        osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
         osc.stop(now + 0.92);
       }
-      playKyuin(level) {
+      // インパクトフラッシュ風（歪み＋超高域キレ＋重低音＋ホワイトノイズ炸裂）
+      playImpactFlash(level) {
         if (!this.enabled) return;
         this.init();
         if (!this.ctx) return;
         const now = this.ctx.currentTime;
-        const hits = level === 1 ? 2 : level === 2 ? 3 : level === 3 ? 5 : 8;
-        for (let i = 0; i < hits; i++) {
-          const t = now + i * 0.125;
+
+        const shaper = this.ctx.createWaveShaper();
+        shaper.curve = this.makeDistortionCurve(level === 4 ? 420 : 260);
+        const masterGain = this.ctx.createGain();
+        masterGain.gain.setValueAtTime(level === 4 ? 0.45 : 0.34, now);
+        shaper.connect(masterGain);
+        masterGain.connect(this.ctx.destination);
+
+        // 1. 重低音キック＆サブドロップ
+        const kick = this.ctx.createOscillator();
+        const kGain = this.ctx.createGain();
+        kick.type = "sine";
+        kick.frequency.setValueAtTime(150, now);
+        kick.frequency.exponentialRampToValueAtTime(28, now + 0.55);
+        kGain.gain.setValueAtTime(0.7, now);
+        kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+        kick.connect(kGain);
+        kGain.connect(this.ctx.destination);
+        kick.start(now);
+        kick.stop(now + 0.62);
+
+        // 2. ホワイトノイズのフラッシュ炸裂音
+        const dur = level === 4 ? 1.3 : level === 3 ? 0.9 : 0.65;
+        const bufLen = Math.floor(this.ctx.sampleRate * dur);
+        const buf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) ch[i] = Math.random() * 2 - 1;
+        const noise = this.ctx.createBufferSource();
+        const hp = this.ctx.createBiquadFilter();
+        const nGain = this.ctx.createGain();
+        noise.buffer = buf;
+        hp.type = "highpass";
+        hp.frequency.setValueAtTime(1800, now);
+        nGain.gain.setValueAtTime(0.45, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        noise.connect(hp);
+        hp.connect(nGain);
+        nGain.connect(shaper);
+        noise.start(now);
+
+        // 3. 超高音フラッシュアタック（鋭い金属音スイープ）
+        const bursts = level === 4 ? 6 : level === 3 ? 4 : level === 2 ? 3 : 2;
+        for (let b = 0; b < bursts; b++) {
+          const t = now + b * 0.11;
           const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
+          const bGain = this.ctx.createGain();
           osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(880 + level * 140, t);
-          osc.frequency.exponentialRampToValueAtTime(3400, t + 0.11);
-          gain.gain.setValueAtTime(0.24, t);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
+          osc.frequency.setValueAtTime(1400 + level * 250, t);
+          osc.frequency.exponentialRampToValueAtTime(3900, t + 0.09);
+          bGain.gain.setValueAtTime(0.35, t);
+          bGain.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+          osc.connect(bGain);
+          bGain.connect(shaper);
           osc.start(t);
-          osc.stop(t + 0.12);
+          osc.stop(t + 0.11);
         }
+
+        // 4. サイレン＆重厚コード
         if (level >= 3) {
           const siren = this.ctx.createOscillator();
           const sGain = this.ctx.createGain();
-          siren.type = "square";
-          const sStart = now + 0.15;
-          const sDur = level === 4 ? 1.7 : 1.0;
-          siren.frequency.setValueAtTime(640, sStart);
-          siren.frequency.linearRampToValueAtTime(1500, sStart + sDur * 0.4);
-          siren.frequency.linearRampToValueAtTime(700, sStart + sDur * 0.75);
-          siren.frequency.linearRampToValueAtTime(1800, sStart + sDur);
-          sGain.gain.setValueAtTime(0.16, sStart);
-          sGain.gain.exponentialRampToValueAtTime(0.001, sStart + sDur);
+          siren.type = "sawtooth";
+          const sDur = level === 4 ? 1.6 : 1.0;
+          siren.frequency.setValueAtTime(750, now + 0.12);
+          siren.frequency.linearRampToValueAtTime(2200, now + 0.12 + sDur * 0.45);
+          siren.frequency.linearRampToValueAtTime(850, now + 0.12 + sDur * 0.8);
+          siren.frequency.linearRampToValueAtTime(2600, now + 0.12 + sDur);
+          sGain.gain.setValueAtTime(0.28, now + 0.12);
+          sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12 + sDur);
           siren.connect(sGain);
-          sGain.connect(this.ctx.destination);
-          siren.start(sStart);
-          siren.stop(sStart + sDur);
+          sGain.connect(shaper);
+          siren.start(now + 0.12);
+          siren.stop(now + 0.12 + sDur);
         }
-        const fStart = now + hits * 0.11;
+
         const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
         chord.forEach((freq, idx) => {
           const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = level >= 3 ? "sawtooth" : "square";
-          osc.frequency.setValueAtTime(freq, fStart + idx * 0.045);
-          gain.gain.setValueAtTime(0.14, fStart + idx * 0.045);
-          gain.gain.exponentialRampToValueAtTime(0.001, fStart + 1.4);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(fStart + idx * 0.045);
-          osc.stop(fStart + 1.4);
+          const cGain = this.ctx.createGain();
+          osc.type = "sawtooth";
+          const start = now + 0.25 + idx * 0.04;
+          osc.frequency.setValueAtTime(freq, start);
+          cGain.gain.setValueAtTime(0.2, start);
+          cGain.gain.exponentialRampToValueAtTime(0.001, start + 1.15);
+          osc.connect(cGain);
+          cGain.connect(shaper);
+          osc.start(start);
+          osc.stop(start + 1.2);
         });
       }
     }
 
-    const sfx = new PachinkoAudio();
-    let mode = "ALL4";
-    let stepIndex = 0; // 0..3
+    const sfx = new ImpactFlashAudio();
+    let stepIndex = 0;
     let currentRoundConfirmed = false;
     let results = [null, null, null, null];
     let isSpinning = false;
@@ -841,14 +848,6 @@
       if (includeMeCheck.checked && !myNameInput.value) myNameInput.focus();
     });
 
-    document.querySelectorAll(".choice-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        mode = btn.dataset.mode;
-      });
-    });
-
     function gotoScreen(el) {
       [screenSetup, screenSlot, screenResult].forEach((s) => s.classList.remove("active"));
       el.classList.add("active");
@@ -858,7 +857,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function initSlotSession() {
+    function beginSlotSession() {
       stepIndex = 0;
       currentRoundConfirmed = false;
       results = [null, null, null, null];
@@ -867,15 +866,12 @@
       gotoScreen(screenSlot);
     }
 
-    document.getElementById("goSlotBtn").addEventListener("click", initSlotSession);
+    document.getElementById("goSlotBtn").addEventListener("click", beginSlotSession);
+    document.getElementById("redrawBtn").addEventListener("click", beginSlotSession);
     document.getElementById("backToSetupBtn").addEventListener("click", () => {
       if (!isSpinning) gotoScreen(screenSetup);
     });
     document.getElementById("restartSetupBtn").addEventListener("click", () => gotoScreen(screenSetup));
-    document.getElementById("backToSlotBtn").addEventListener("click", () => {
-      renderCurrentMachine();
-      gotoScreen(screenSlot);
-    });
 
     function renderCurrentMachine() {
       const cfg = SHOWS[stepIndex];
@@ -961,52 +957,46 @@
       return copy;
     }
 
-    function playOshi演出(oshiName, unitType) {
+    function triggerOshi演出(oshiName, unitType) {
       const overlay = document.getElementById("pachinkoOverlay");
       document.body.classList.remove("shake-screen");
       void document.body.offsetWidth;
       document.body.classList.add("shake-screen");
 
+      const cfg = SHOWS[stepIndex];
       const levelMap = { quartet: 1, quintet: 2, trio: 3, solo: 4 };
       const level = levelMap[unitType] || 1;
+      const caption = unitType === "solo" ? "ソロ確定！" : unitType === "trio" ? "トリオ確定！" : cfg.confirmText;
 
       if (level === 4) {
-        // 文字表示なしの無音・重低音溜めから虹色「ソロ確定！」＋キュインキュイン
-        sfx.playBuunSound();
+        sfx.playLowDrop();
         overlay.className = "dark-silence";
         overlay.innerHTML = "";
         overlay.style.display = "flex";
 
         setTimeout(() => {
-          sfx.playKyuin(4);
+          sfx.playImpactFlash(4);
           overlay.className = "lv4";
           overlay.innerHTML = `
             <div class="cutin-banner">
-              <div class="cutin-sub">★ キュインキュイン！！ ★</div>
-              <div class="cutin-main rainbow-solo">ソロ確定！</div>
+              <div class="cutin-main rainbow-solo">${caption}</div>
               <div class="cutin-name">👑 ${oshiName} 👑</div>
             </div>
           `;
-        }, 850);
+        }, 800);
 
-        setTimeout(() => { overlay.style.display = "none"; }, 3100);
+        setTimeout(() => { overlay.style.display = "none"; }, 3000);
       } else {
-        sfx.playKyuin(level);
-        const titles = {
-          1: { sub: "🔥 キュイン!! 推し確定 🔥", main: "カルテット当選！" },
-          2: { sub: "⚡ キュインキュイン!! 推し確定 ⚡", main: "クインテット当選！" },
-          3: { sub: "🌈 キュインキュイン!! 灼熱確定 🌈", main: "トリオ当選！" }
-        };
+        sfx.playImpactFlash(level);
         overlay.className = "lv" + level;
         overlay.innerHTML = `
           <div class="cutin-banner">
-            <div class="cutin-sub">${titles[level].sub}</div>
-            <div class="cutin-main">${titles[level].main}</div>
+            <div class="cutin-main">${caption}</div>
             <div class="cutin-name">★ ${oshiName} ★</div>
           </div>
         `;
         overlay.style.display = "flex";
-        setTimeout(() => { overlay.style.display = "none"; }, 2100);
+        setTimeout(() => { overlay.style.display = "none"; }, 2000);
       }
     }
 
@@ -1018,7 +1008,7 @@
       if (isOshi) {
         reelEl.classList.add("is-oshi");
         reelEl.insertAdjacentHTML("afterbegin", '<span class="oshi-mark">推し</span>');
-        playOshi演出(member.name, reelEl.dataset.unit);
+        triggerOshi演出(member.name, reelEl.dataset.unit);
       } else {
         sfx.playStop(isLast);
       }
