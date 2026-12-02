@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ひなフェス シャッフルユニット大抽選会シミュレーター</title>
+  <title>ひなフェス シャッフル大抽選会シミュレーター</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --panel: #151c2f;
-      --border: #2a3552;
+      --bg: #080b14;
+      --panel: #131a2e;
+      --border: #283554;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --pink: #ff3b8d;
+      --pink: #ff2a85;
       --gold: #fbbf24;
       --cyan: #38bdf8;
     }
@@ -21,30 +21,33 @@
       background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px 14px 48px;
+      padding: 14px 12px 56px;
       overflow-x: hidden;
     }
+    body.shake-screen {
+      animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
     .container {
-      max-width: 680px;
+      max-width: 740px;
       margin: 0 auto;
     }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       gap: 8px;
     }
     .title-wrap h1 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 900;
-      background: linear-gradient(90deg, #ff7eb3, #ff3b8d, #fbbf24);
+      background: linear-gradient(90deg, #ff7eb3, #ff2a85, #fbbf24);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
     .title-wrap p {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
     .sound-btn {
@@ -53,7 +56,8 @@
       color: var(--text);
       border-radius: 999px;
       padding: 7px 12px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -61,72 +65,87 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
     }
     .section-label {
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       color: var(--cyan);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       display: block;
     }
+    /* モード切替タブ */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mode-btn {
+      background: #0c1120;
+      border: 2px solid var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-btn.active {
+      border-color: var(--gold);
+      color: #fff;
+      background: rgba(251, 191, 36, 0.14);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.28);
+    }
+
+    /* 個別公演選択 */
     .show-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .show-btn {
-      background: #0f1524;
+      background: #0c1120;
       border: 2px solid var(--border);
       color: var(--text);
-      border-radius: 12px;
-      padding: 10px 8px;
+      border-radius: 10px;
+      padding: 9px 6px;
       cursor: pointer;
       text-align: center;
-      transition: all 0.15s;
     }
     .show-btn.active {
       border-color: var(--pink);
-      background: rgba(255, 59, 141, 0.14);
-      box-shadow: 0 0 14px rgba(255, 59, 141, 0.35);
+      background: rgba(255, 42, 133, 0.16);
     }
-    .show-btn .day {
-      font-size: 0.86rem;
-      font-weight: 800;
-      display: block;
-      margin-bottom: 3px;
-    }
-    .show-btn .comp {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-    .show-btn.active .comp { color: #fbcfe8; }
+    .show-btn .day { font-size: 0.82rem; font-weight: 800; display: block; }
+    .show-btn .comp { font-size: 0.7rem; color: var(--muted); }
 
     .settings-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-    @media (max-width: 520px) {
+    @media (max-width: 540px) {
       .settings-row { grid-template-columns: 1fr; }
     }
     .box-sub {
-      background: #0f1524;
+      background: #0c1120;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
     }
     select, input[type="text"] {
       width: 100%;
-      background: #1a233a;
+      background: #19223b;
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 8px;
       padding: 8px 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin-top: 6px;
     }
     .toggle-line {
@@ -138,8 +157,8 @@
     .switch {
       position: relative;
       display: inline-block;
-      width: 44px;
-      height: 24px;
+      width: 42px;
+      height: 22px;
       flex-shrink: 0;
     }
     .switch input { opacity: 0; width: 0; height: 0; }
@@ -149,13 +168,13 @@
       inset: 0;
       background-color: #334155;
       transition: .2s;
-      border-radius: 24px;
+      border-radius: 22px;
     }
     .slider:before {
       position: absolute;
       content: "";
-      height: 18px;
-      width: 18px;
+      height: 16px;
+      width: 16px;
       left: 3px;
       bottom: 3px;
       background-color: white;
@@ -165,26 +184,36 @@
     input:checked + .slider { background-color: var(--pink); }
     input:checked + .slider:before { transform: translateX(20px); }
 
+    .option-bar {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0c1120;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+
     .spin-controls {
       display: flex;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .btn-spin {
       flex: 2;
-      background: linear-gradient(135deg, #ff3b8d, #f59e0b);
+      background: linear-gradient(135deg, #ff2a85, #f59e0b);
       color: #fff;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 900;
       border: none;
       border-radius: 12px;
       padding: 14px;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(255, 59, 141, 0.45);
-      letter-spacing: 0.05em;
-      transition: transform 0.1s;
+      box-shadow: 0 6px 22px rgba(255, 42, 133, 0.45);
+      letter-spacing: 0.04em;
     }
-    .btn-spin:active { transform: scale(0.98); }
     .btn-spin:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-skip {
       flex: 1;
@@ -198,98 +227,114 @@
       display: none;
     }
 
-    /* スロット枠 */
-    .unit-block {
-      margin-bottom: 16px;
+    /* 公演ブロック */
+    .show-section {
+      background: #0c1120;
+      border: 1px solid #263352;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
     }
-    .unit-header {
+    .show-section:last-child { margin-bottom: 0; }
+    .show-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--border);
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #1e293b;
     }
-    .unit-title {
+    .show-title {
       font-size: 0.95rem;
       font-weight: 900;
+      color: #fde047;
+    }
+    .show-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .unit-row {
+      margin-bottom: 10px;
+    }
+    .unit-row:last-child { margin-bottom: 0; }
+    .unit-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 5px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
-    .badge-solo { color: #fbbf24; }
-    .badge-trio { color: #38bdf8; }
-    .badge-multi { color: #f472b6; }
+    .lbl-solo { color: #fbbf24; }
+    .lbl-trio { color: #38bdf8; }
+    .lbl-multi { color: #f472b6; }
 
     .slots-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 6px;
     }
     .slot-card {
-      background: #0b101d;
+      background: #131b30;
       border: 2px solid #26314d;
-      border-radius: 12px;
-      padding: 10px 8px;
+      border-radius: 10px;
+      padding: 8px 6px;
       text-align: center;
       position: relative;
       overflow: hidden;
-      min-height: 68px;
+      min-height: 58px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      transition: all 0.2s;
     }
     .slot-card.spinning {
       border-color: var(--cyan);
-      box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.35);
+      box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.35);
     }
     .slot-card.locked {
-      border-color: #64748b;
-      background: #131b30;
-      animation: popIn 0.25s ease-out;
+      border-color: #475569;
+      animation: popIn 0.2s ease-out;
     }
     .slot-card.is-me {
       border-color: #34d399;
       background: linear-gradient(145deg, #064e3b, #0f172a);
-      box-shadow: 0 0 15px rgba(52, 211, 153, 0.45);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
     }
     .slot-card.is-oshi {
       border-color: transparent;
-      background: linear-gradient(#141829, #141829) padding-box,
+      background: linear-gradient(#161a2e, #161a2e) padding-box,
                   linear-gradient(90deg, #ff0055, #ffcc00, #00ff99, #00ccff, #cc00ff, #ff0055) border-box;
       background-size: 300% 300%;
-      animation: rainbowBorder 1.5s linear infinite, oshiShake 0.45s ease-in-out;
-      box-shadow: 0 0 24px rgba(255, 204, 0, 0.75);
+      animation: rainbowBorder 1.2s linear infinite;
+      box-shadow: 0 0 22px rgba(255, 204, 0, 0.85);
     }
     .slot-group {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       color: var(--muted);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .slot-card.is-oshi .slot-group { color: #fde047; font-weight: 700; }
-    .slot-card.is-me .slot-group { color: #6ee7b7; font-weight: 700; }
+    .slot-card.is-oshi .slot-group { color: #fde047; font-weight: 800; }
+    .slot-card.is-me .slot-group { color: #6ee7b7; font-weight: 800; }
     .slot-name {
-      font-size: 1.02rem;
+      font-size: 0.94rem;
       font-weight: 900;
-      letter-spacing: 0.02em;
     }
     .oshi-tag {
       position: absolute;
-      top: 2px;
-      right: 4px;
-      font-size: 0.62rem;
-      background: linear-gradient(90deg, #ff3b8d, #fbbf24);
+      top: 1px;
+      right: 3px;
+      font-size: 0.58rem;
+      background: linear-gradient(90deg, #ff2a85, #fbbf24);
       color: #000;
       font-weight: 900;
-      padding: 1px 5px;
+      padding: 1px 4px;
       border-radius: 4px;
     }
 
-    /* パチンコ激アツカットインオーバーレイ */
+    /* パチンコ演出オーバーレイ（レベル別） */
     #pachinkoOverlay {
       position: fixed;
       inset: 0;
@@ -299,127 +344,203 @@
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      background: radial-gradient(circle, rgba(255,0,102,0.55) 0%, rgba(0,0,0,0.88) 80%);
-      animation: flashBg 0.18s infinite alternate;
     }
+    /* フリーズ暗転 */
+    #pachinkoOverlay.freeze-blackout {
+      background: #000 !important;
+      animation: none !important;
+    }
+    .freeze-noise {
+      font-family: monospace;
+      color: #fff;
+      font-size: 1.1rem;
+      letter-spacing: 0.25em;
+      opacity: 0.85;
+      animation: blinkFast 0.08s infinite;
+    }
+    /* レベル1: カルテット(5人) 赤アツ */
+    #pachinkoOverlay.lv1 {
+      background: radial-gradient(circle, rgba(220,38,38,0.65) 0%, rgba(0,0,0,0.88) 80%);
+      animation: flashRed 0.2s infinite alternate;
+    }
+    /* レベル2: クインテット(4人) 金激アツ */
+    #pachinkoOverlay.lv2 {
+      background: radial-gradient(circle, rgba(245,158,11,0.75) 0%, rgba(0,0,0,0.9) 80%);
+      animation: flashGold 0.16s infinite alternate;
+    }
+    /* レベル3: トリオ(3人) 虹灼熱 */
+    #pachinkoOverlay.lv3 {
+      background: radial-gradient(circle, rgba(255,0,128,0.7) 0%, rgba(0,0,0,0.92) 80%);
+      animation: flashRainbow 0.12s infinite;
+    }
+    /* レベル4: ソロ(1人) 神フリーズレインボー */
+    #pachinkoOverlay.lv4 {
+      background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,0,102,0.85) 45%, rgba(0,0,0,0.96) 85%);
+      animation: flashRainbow 0.09s infinite;
+    }
+
     .cutin-banner {
       width: 100%;
-      padding: 22px 12px;
+      padding: 24px 12px;
       text-align: center;
-      background: linear-gradient(90deg, #ff0055, #ff9900, #ffee00, #00dd77, #0099ff, #aa00ff, #ff0055);
-      background-size: 200% auto;
-      animation: rainbowSlide 0.6s linear infinite, zoomCutin 0.35s cubic-bezier(0.17, 0.89, 0.32, 1.28);
       border-top: 4px solid #fff;
       border-bottom: 4px solid #fff;
-      box-shadow: 0 0 50px #fff;
+      box-shadow: 0 0 60px rgba(255,255,255,0.9);
+      animation: zoomCutin 0.32s cubic-bezier(0.17, 0.89, 0.32, 1.28);
+    }
+    .lv1 .cutin-banner { background: linear-gradient(90deg, #991b1b, #ef4444, #991b1b); }
+    .lv2 .cutin-banner { background: linear-gradient(90deg, #b45309, #fbbf24, #fef08a, #fbbf24, #b45309); }
+    .lv3 .cutin-banner, .lv4 .cutin-banner {
+      background: linear-gradient(90deg, #ff0055, #ff9900, #ffee00, #00dd77, #0099ff, #aa00ff, #ff0055);
+      background-size: 200% auto;
+      animation: rainbowSlide 0.45s linear infinite, zoomCutin 0.32s cubic-bezier(0.17, 0.89, 0.32, 1.28);
     }
     .cutin-sub {
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 900;
-      color: #000;
-      text-shadow: 0 0 6px #fff;
-      letter-spacing: 0.15em;
+      color: #fff;
+      text-shadow: 0 2px 4px #000;
+      letter-spacing: 0.14em;
     }
+    .lv2 .cutin-sub { color: #000; text-shadow: 0 0 6px #fff; }
     .cutin-main {
       font-size: 2.1rem;
       font-weight: 900;
       color: #fff;
-      text-shadow: 0 3px 0 #000, 0 0 20px #ff0055, 0 0 35px #fbbf24;
+      text-shadow: 0 3px 0 #000, 0 0 22px #ff0055, 0 0 40px #fbbf24;
       margin: 4px 0;
     }
+    /* ソロ用虹色文字 */
+    .rainbow-text {
+      font-size: 2.35rem;
+      background: linear-gradient(90deg, #fff, #fef08a, #67e8f9, #f472b6, #fff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 18px #fff);
+      animation: rainbowSlide 0.4s linear infinite;
+    }
     .cutin-name {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 900;
       color: #fef08a;
-      text-shadow: 0 2px 4px #000;
+      text-shadow: 0 2px 6px #000;
     }
 
-    /* シェアエリア */
+    /* スクショ生成＆シェアエリア */
     .share-card {
       background: linear-gradient(180deg, #162038, #0f172a);
       border: 1px solid #3b82f6;
     }
-    .btn-x {
-      width: 100%;
+    .share-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       margin-top: 10px;
+    }
+    @media (max-width: 500px) {
+      .share-btns { grid-template-columns: 1fr; }
+    }
+    .btn-img {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-x {
       background: #000;
       color: #fff;
       border: 1px solid #475569;
       border-radius: 10px;
       padding: 12px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 800;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
-    .btn-x:hover { background: #111827; border-color: #fff; }
+    #previewWrap {
+      margin-top: 12px;
+      display: none;
+      text-align: center;
+      background: #080b14;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px dashed #38bdf8;
+    }
+    #previewWrap img {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      margin-bottom: 8px;
+    }
+    .preview-note {
+      font-size: 0.76rem;
+      color: #7dd3fc;
+      line-height: 1.45;
+    }
 
-    @keyframes popIn {
-      0% { transform: scale(1.18); }
-      100% { transform: scale(1); }
+    @keyframes popIn { 0% { transform: scale(1.15); } 100% { transform: scale(1); } }
+    @keyframes rainbowBorder { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    @keyframes rainbowSlide { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+    @keyframes zoomCutin { 0% { transform: scale(0.25) skewX(-18deg); opacity: 0; } 100% { transform: scale(1) skewX(0deg); opacity: 1; } }
+    @keyframes flashRed { from { background-color: rgba(220,38,38,0.25); } to { background-color: rgba(220,38,38,0.6); } }
+    @keyframes flashGold { from { background-color: rgba(245,158,11,0.25); } to { background-color: rgba(251,191,36,0.65); } }
+    @keyframes flashRainbow {
+      0% { background-color: rgba(255,0,85,0.45); }
+      33% { background-color: rgba(255,220,0,0.45); }
+      66% { background-color: rgba(0,220,255,0.45); }
+      100% { background-color: rgba(180,0,255,0.45); }
     }
-    @keyframes rainbowBorder {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 300% 50%; }
-    }
-    @keyframes oshiShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px) rotate(-1.5deg); }
-      40% { transform: translateX(6px) rotate(1.5deg); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-    @keyframes flashBg {
-      from { background-color: rgba(255, 215, 0, 0.25); }
-      to { background-color: rgba(255, 0, 102, 0.35); }
-    }
-    @keyframes rainbowSlide {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
-    }
-    @keyframes zoomCutin {
-      0% { transform: scale(0.3) skewX(-15deg); opacity: 0; }
-      100% { transform: scale(1) skewX(0deg); opacity: 1; }
+    @keyframes blinkFast { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.1; } }
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-8px, -6px); }
+      30% { transform: translate(8px, 6px); }
+      45% { transform: translate(-7px, 5px); }
+      60% { transform: translate(7px, -5px); }
+      75% { transform: translate(-4px, 3px); }
     }
   </style>
 </head>
 <body>
-  <div id="pachinkoOverlay">
-    <div class="cutin-banner">
-      <div class="cutin-sub">★☆★ 激アツ!! 推し確定演出 ★☆★</div>
-      <div class="cutin-main">シャッフル当選!!</div>
-      <div class="cutin-name" id="cutinMemberName">推しメン当選！</div>
-    </div>
-  </div>
+  <div id="pachinkoOverlay"></div>
 
   <div class="container">
     <header>
       <div class="title-wrap">
         <h1>🌸 ひなフェス シャッフル大抽選会</h1>
-        <p>ハロプロ全69名＋あなたで夢のユニット編成</p>
+        <p>2日間全4公演一括＆個別抽選シミュレーター</p>
       </div>
       <button class="sound-btn" id="soundToggle">🔊 効果音 ON</button>
     </header>
 
     <div class="card">
-      <span class="section-label">① 公演パターンを選択</span>
-      <div class="show-grid">
-        <button class="show-btn active" data-pattern="A">
-          <span class="day">1日目1回目 / 2日目2回目</span>
-          <span class="comp">ソロ1人・トリオ3人・カルテット5人</span>
-        </button>
-        <button class="show-btn" data-pattern="B">
-          <span class="day">1日目2回目 / 2日目1回目</span>
-          <span class="comp">ソロ1人・トリオ3人・クインテット4人</span>
-        </button>
+      <span class="section-label">① 抽選モードを選択</span>
+      <div class="mode-tabs">
+        <button class="mode-btn active" data-mode="ALL4">🔥 全4公演一気に抽選（2日分）</button>
+        <button class="mode-btn" data-mode="SINGLE">🎯 1公演ずつ個別抽選</button>
+      </div>
+
+      <div id="singleShowSelect" style="display:none;">
+        <span class="section-label">公演パターンを選択</span>
+        <div class="show-grid">
+          <button class="show-btn active" data-pattern="A">
+            <span class="day">1日目1回目 / 2日目2回目</span>
+            <span class="comp">ソロ1・トリオ3・カルテット5</span>
+          </button>
+          <button class="show-btn" data-pattern="B">
+            <span class="day">1日目2回目 / 2日目1回目</span>
+            <span class="comp">ソロ1・トリオ3・クインテット4</span>
+          </button>
+        </div>
       </div>
 
       <div class="settings-row">
         <div class="box-sub">
-          <span class="section-label" style="margin-bottom:0;">② 推しメン設定（確定で激アツ演出）</span>
+          <span class="section-label" style="margin-bottom:0;">② 推しメン（人数別激アツ演出）</span>
           <select id="oshiSelect">
             <option value="">推しを設定しない</option>
           </select>
@@ -437,41 +558,37 @@
         </div>
       </div>
 
+      <div class="option-bar" id="noDupBar">
+        <span>全4公演で同じメンバーが重複当選しない（本番準拠）</span>
+        <label class="switch">
+          <input type="checkbox" id="noDupCheck" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
       <div class="spin-controls">
         <button class="btn-spin" id="spinBtn">🎰 抽選スタート！</button>
         <button class="btn-skip" id="skipBtn">⚡ 全停止</button>
       </div>
     </div>
 
-    <div class="card" id="resultArea">
-      <div class="unit-block">
-        <div class="unit-header">
-          <span class="unit-title badge-solo">👑 ソロ（1名）</span>
-        </div>
-        <div class="slots-grid" id="soloSlots"></div>
-      </div>
-
-      <div class="unit-block">
-        <div class="unit-header">
-          <span class="unit-title badge-trio">✨ トリオ（3名）</span>
-        </div>
-        <div class="slots-grid" id="trioSlots"></div>
-      </div>
-
-      <div class="unit-block" style="margin-bottom:0;">
-        <div class="unit-header">
-          <span class="unit-title badge-multi" id="multiTitle">🔥 カルテット（5名）</span>
-        </div>
-        <div class="slots-grid" id="multiSlots"></div>
-      </div>
-    </div>
+    <div class="card" id="resultArea"></div>
 
     <div class="card share-card">
-      <span class="section-label">④ 披露したい曲＆結果をX（Twitter）で共有</span>
-      <input type="text" id="songInput" placeholder="もしこのユニットで歌うなら？（例：恋愛レボリューション21 / 灰toダイヤモンド）" maxlength="60" />
-      <button class="btn-x" id="shareXBtn">𝕏 抽選結果と歌いたい曲をポストする</button>
+      <span class="section-label">④ 結果スクショ画像を生成＆X（Twitter）で共有</span>
+      <input type="text" id="songInput" placeholder="歌いたい曲・一言コメント（画像に印字されます）" maxlength="50" />
+      <div class="share-btns">
+        <button class="btn-img" id="makeImgBtn">📸 結果のスクショ画像を生成＆共有</button>
+        <button class="btn-x" id="shareXDirectBtn">𝕏 投稿画面を開く（画像添付用）</button>
+      </div>
+      <div id="previewWrap">
+        <img id="resultImgPreview" alt="抽選結果画像" />
+        <p class="preview-note">▲ 画像を長押しして「写真に保存」するか、上の「スクショ画像を生成＆共有」から直接Xアプリを選んで画像付きポストができます！</p>
+      </div>
     </div>
   </div>
+
+  <canvas id="exportCanvas" style="display:none;"></canvas>
 
   <script>
     const MEMBERS = [
@@ -544,327 +661,4 @@
       // ロージークロニクル（9名）
       { group: "ロージークロニクル", name: "橋田歩果" },
       { group: "ロージークロニクル", name: "吉田姫杷" },
-      { group: "ロージークロニクル", name: "小野田華凜" },
-      { group: "ロージークロニクル", name: "村越彩菜" },
-      { group: "ロージークロニクル", name: "植村葉純" },
-      { group: "ロージークロニクル", name: "松原ユリヤ" },
-      { group: "ロージークロニクル", name: "島川波菜" },
-      { group: "ロージークロニクル", name: "上村麗菜" },
-      { group: "ロージークロニクル", name: "相馬優芽" }
-    ];
-
-    // Web Audio API サウンドエンジン（外部ファイル不要）
-    class SoundFX {
-      constructor() {
-        this.ctx = null;
-        this.enabled = true;
-      }
-      init() {
-        if (!this.ctx) {
-          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (this.ctx.state === "suspended") {
-          this.ctx.resume();
-        }
-      }
-      playTick() {
-        if (!this.enabled) return;
-        this.init();
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(520 + Math.random() * 180, this.ctx.currentTime);
-        gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.045);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start();
-        osc.stop(this.ctx.currentTime + 0.045);
-      }
-      playStop(isLast = false) {
-        if (!this.enabled) return;
-        this.init();
-        const now = this.ctx.currentTime;
-        const notes = isLast ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
-        notes.forEach((freq, idx) => {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now + idx * 0.055);
-          gain.gain.setValueAtTime(0.14, now + idx * 0.055);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.28);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now + idx * 0.055);
-          osc.stop(now + idx * 0.055 + 0.28);
-        });
-      }
-      playPachinkoOshi() {
-        if (!this.enabled) return;
-        this.init();
-        const now = this.ctx.currentTime;
-        // キュインキュイン＋ファンファーレ音
-        const sweeps = [0, 0.16, 0.32];
-        sweeps.forEach((offset) => {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(900, now + offset);
-          osc.frequency.exponentialRampToValueAtTime(2600, now + offset + 0.13);
-          gain.gain.setValueAtTime(0.16, now + offset);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.14);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now + offset);
-          osc.stop(now + offset + 0.14);
-        });
-        const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-        chord.forEach((freq, i) => {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = "square";
-          osc.frequency.setValueAtTime(freq, now + 0.48 + i * 0.06);
-          gain.gain.setValueAtTime(0.11, now + 0.48 + i * 0.06);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now + 0.48 + i * 0.06);
-          osc.stop(now + 1.25);
-        });
-      }
-    }
-
-    const sfx = new SoundFX();
-    let currentPattern = "A"; // A: 1/3/5, B: 1/3/4
-    let isSpinning = false;
-    let spinTimers = [];
-    let stopTimers = [];
-    let lastResult = null;
-
-    // 推しセレクト初期化
-    const oshiSelect = document.getElementById("oshiSelect");
-    MEMBERS.forEach((m) => {
-      const opt = document.createElement("option");
-      opt.value = m.name;
-      opt.textContent = `${m.name}（${m.group}）`;
-      oshiSelect.appendChild(opt);
-    });
-
-    // 効果音ON/OFF
-    const soundToggle = document.getElementById("soundToggle");
-    soundToggle.addEventListener("click", () => {
-      sfx.enabled = !sfx.enabled;
-      soundToggle.textContent = sfx.enabled ? "🔊 効果音 ON" : "🔇 効果音 OFF";
-      if (sfx.enabled) sfx.playStop(false);
-    });
-
-    // 自分参加スイッチ
-    const includeMeCheck = document.getElementById("includeMeCheck");
-    const myNameInput = document.getElementById("myNameInput");
-    includeMeCheck.addEventListener("change", () => {
-      myNameInput.disabled = !includeMeCheck.checked;
-      if (includeMeCheck.checked && !myNameInput.value) {
-        myNameInput.focus();
-      }
-    });
-
-    // 公演パターン切替
-    const showBtns = document.querySelectorAll(".show-btn");
-    const multiTitle = document.getElementById("multiTitle");
-    showBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (isSpinning) return;
-        showBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentPattern = btn.dataset.pattern;
-        multiTitle.textContent = currentPattern === "A"
-          ? "🔥 カルテット（5名）"
-          : "🔥 クインテット（4名）";
-        buildEmptySlots();
-      });
-    });
-
-    function buildEmptySlots() {
-      const soloEl = document.getElementById("soloSlots");
-      const trioEl = document.getElementById("trioSlots");
-      const multiEl = document.getElementById("multiSlots");
-      const multiCount = currentPattern === "A" ? 5 : 4;
-
-      soloEl.innerHTML = createSlotHTML("？", "待機中");
-      trioEl.innerHTML = Array(3).fill(createSlotHTML("？", "待機中")).join("");
-      multiEl.innerHTML = Array(multiCount).fill(createSlotHTML("？", "待機中")).join("");
-    }
-
-    function createSlotHTML(name, group, extraClass = "", isOshi = false) {
-      return `
-        <div class="slot-card ${extraClass}">
-          ${isOshi ? '<span class="oshi-tag">推し確定</span>' : ''}
-          <div class="slot-group">${group}</div>
-          <div class="slot-name">${name}</div>
-        </div>
-      `;
-    }
-
-    function getPool() {
-      const pool = [...MEMBERS];
-      if (includeMeCheck.checked) {
-        const myName = myNameInput.value.trim() || "あなた（新メンバー）";
-        pool.push({ group: "ハロプロ新加入", name: myName, isMe: true });
-      }
-      return pool;
-    }
-
-    function drawWinners(pool, totalCount) {
-      const shuffled = [...pool];
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      return shuffled.slice(0, totalCount);
-    }
-
-    function triggerPachinkoCutin(oshiName) {
-      const overlay = document.getElementById("pachinkoOverlay");
-      const nameEl = document.getElementById("cutinMemberName");
-      nameEl.textContent = `★ ${oshiName} ★`;
-      overlay.style.display = "flex";
-      sfx.playPachinkoOshi();
-      setTimeout(() => {
-        overlay.style.display = "none";
-      }, 2200);
-    }
-
-    const spinBtn = document.getElementById("spinBtn");
-    const skipBtn = document.getElementById("skipBtn");
-
-    function finalizeSlot(slotEl, member, oshiName, isLast) {
-      slotEl.classList.remove("spinning");
-      slotEl.classList.add("locked");
-      const isOshi = oshiName && member.name === oshiName && !member.isMe;
-      if (member.isMe) slotEl.classList.add("is-me");
-      if (isOshi) {
-        slotEl.classList.add("is-oshi");
-        slotEl.insertAdjacentHTML("afterbegin", '<span class="oshi-tag">推し確定</span>');
-        triggerPachinkoCutin(member.name);
-      } else {
-        sfx.playStop(isLast);
-      }
-      slotEl.querySelector(".slot-group").textContent = member.group;
-      slotEl.querySelector(".slot-name").textContent = member.name;
-    }
-
-    spinBtn.addEventListener("click", () => {
-      if (isSpinning) return;
-      sfx.init();
-      isSpinning = true;
-      spinBtn.disabled = true;
-      skipBtn.style.display = "block";
-
-      const multiCount = currentPattern === "A" ? 5 : 4;
-      const totalCount = 1 + 3 + multiCount;
-      const pool = getPool();
-      const winners = drawWinners(pool, totalCount);
-      const oshiName = oshiSelect.value;
-
-      lastResult = {
-        patternLabel: currentPattern === "A" ? "1日目1回目 / 2日目2回目" : "1日目2回目 / 2日目1回目",
-        multiLabel: currentPattern === "A" ? "カルテット(5人)" : "クインテット(4人)",
-        solo: winners[0],
-        trio: winners.slice(1, 4),
-        multi: winners.slice(4)
-      };
-
-      buildEmptySlots();
-      const allSlotEls = Array.from(document.querySelectorAll(".slot-card"));
-      let tickCounter = 0;
-
-      // 全スロット回転開始
-      allSlotEls.forEach((slotEl, idx) => {
-        slotEl.classList.add("spinning");
-        const interval = setInterval(() => {
-          const rand = pool[Math.floor(Math.random() * pool.length)];
-          slotEl.querySelector(".slot-group").textContent = rand.group;
-          slotEl.querySelector(".slot-name").textContent = rand.name;
-          if (idx === 0) {
-            tickCounter++;
-            if (tickCounter % 2 === 0) sfx.playTick();
-          }
-        }, 55);
-        spinTimers.push({ interval, slotEl, member: winners[idx], idx });
-      });
-
-      // 1枠ずつ順番に停止
-      spinTimers.forEach((item, idx) => {
-        const delay = 700 + idx * 420;
-        const t = setTimeout(() => {
-          clearInterval(item.interval);
-          item.done = true;
-          finalizeSlot(item.slotEl, item.member, oshiName, idx === allSlotEls.length - 1);
-          if (idx === allSlotEls.length - 1) {
-            finishSpin();
-          }
-        }, delay);
-        stopTimers.push(t);
-      });
-    });
-
-    skipBtn.addEventListener("click", () => {
-      if (!isSpinning) return;
-      stopTimers.forEach((t) => clearTimeout(t));
-      const oshiName = oshiSelect.value;
-      spinTimers.forEach((item, idx) => {
-        if (!item.done) {
-          clearInterval(item.interval);
-          item.done = true;
-          finalizeSlot(item.slotEl, item.member, oshiName, idx === spinTimers.length - 1);
-        }
-      });
-      finishSpin();
-    });
-
-    function finishSpin() {
-      isSpinning = false;
-      spinTimers = [];
-      stopTimers = [];
-      spinBtn.disabled = false;
-      skipBtn.style.display = "none";
-    }
-
-    // X（Twitter）共有ボタン
-    document.getElementById("shareXBtn").addEventListener("click", () => {
-      if (!lastResult) {
-        alert("先に抽選を回してください！");
-        return;
-      }
-      const song = document.getElementById("songInput").value.trim();
-      const allPicked = [lastResult.solo, ...lastResult.trio, ...lastResult.multi];
-      const mePicked = allPicked.find((m) => m.isMe);
-
-      let meText = "";
-      if (mePicked) {
-        let unitName = lastResult.multiLabel;
-        if (lastResult.solo.isMe) unitName = "ソロ";
-        else if (lastResult.trio.some((m) => m.isMe)) unitName = "トリオ";
-        meText = `\n🎤 なんと【${mePicked.name}】が「${unitName}」に選出！`;
-        if (song) meText += `\n🎵 披露したい曲：『${song}』`;
-      } else if (song) {
-        meText = `\n🎵 このメンバーで聴きたい曲：『${song}』`;
-      }
-
-      const text =
-        `🌸ひなフェス シャッフル抽選結果（${lastResult.patternLabel}）\n` +
-        `👑ソロ：${lastResult.solo.name}\n` +
-        `✨トリオ：${lastResult.trio.map((m) => m.name).join("・")}\n` +
-        `🔥${lastResult.multiLabel}：${lastResult.multi.map((m) => m.name).join("・")}` +
-        `${meText}\n` +
-        `#ひなフェス #ハロプロ`;
-
-      const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
-      window.open(shareUrl, "_blank", "noopener,noreferrer");
-    });
-
-    // 初期スロット描画
-    buildEmptySlots();
-  </script>
-</body>
-</html>
+      { group:
