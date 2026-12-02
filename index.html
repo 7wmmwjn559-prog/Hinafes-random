@@ -227,22 +227,25 @@
       text-align: center;
       position: relative;
       overflow: hidden;
-      min-height: 50px;
+      min-height: 52px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
     .reel.spinning {
       border-color: var(--cyan);
-      box-shadow: inset 0 0 12px rgba(34, 211, 238, 0.45);
+      background: #0b1c36;
+      box-shadow: inset 0 0 14px rgba(34, 211, 238, 0.5);
     }
     .reel.oshi-long-spin {
       border-color: #ff1e7a;
-      box-shadow: inset 0 0 18px rgba(255, 30, 122, 0.75), 0 0 14px rgba(251, 191, 36, 0.55);
+      background: #280a22;
+      box-shadow: inset 0 0 20px rgba(255, 30, 122, 0.85), 0 0 16px rgba(251, 191, 36, 0.65);
       animation: hotPulse 0.14s infinite alternate;
     }
     .reel.locked {
       border-color: #64748b;
+      background: #131c33;
       animation: reelPop 0.2s ease-out;
     }
     .reel.is-me {
@@ -472,7 +475,7 @@
       <button type="button" class="sound-btn" id="soundToggle">🔊 効果音 ON</button>
     </header>
 
-    <!-- 画面1：設定画面（重複なしは常時有効のため非表示） -->
+    <!-- 画面1：設定画面 -->
     <section class="screen active" id="screenSetup">
       <div class="card">
         <div class="box">
@@ -629,7 +632,6 @@
       { title: "2日目 2回目公演", confirmText: "カルテット確定！", multiLabel: "カルテット（5名）", multiCount: 5, unitType: "quartet" }
     ];
 
-    // ドパガキ攻撃音響エンジン（過激な歪み＋高域フラッシュノイズ＋重低音）
     class DopagakiAudio {
       constructor() {
         this.ctx = null;
@@ -711,12 +713,12 @@
       }
       playAggressiveFlash(level, callback) {
         if (!this.enabled) {
-          if (callback) setTimeout(callback, 600);
+          if (callback) setTimeout(callback, 650);
           return;
         }
         this.init();
         if (!this.ctx) {
-          if (callback) setTimeout(callback, 600);
+          if (callback) setTimeout(callback, 650);
           return;
         }
         const now = this.ctx.currentTime;
@@ -727,7 +729,6 @@
         shaper.connect(master);
         master.connect(this.ctx.destination);
 
-        // 重低音キック炸裂
         const kick = this.ctx.createOscillator();
         const kGain = this.ctx.createGain();
         kick.type = "sine";
@@ -740,7 +741,6 @@
         kick.start(now);
         kick.stop(now + 0.66);
 
-        // 過激な高域フラッシュノイズ
         const dur = level === 4 ? 1.55 : level === 3 ? 1.05 : 0.75;
         const len = Math.floor(this.ctx.sampleRate * dur);
         const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
@@ -759,7 +759,6 @@
         nGain.connect(shaper);
         noise.start(now);
 
-        // 超高音フラッシュ連打
         const hits = level === 4 ? 8 : level === 3 ? 5 : level === 2 ? 4 : 3;
         for (let h = 0; h < hits; h++) {
           const t = now + h * 0.1;
@@ -776,7 +775,6 @@
           osc.stop(t + 0.1);
         }
 
-        // サイレン＆暴れコード
         if (level >= 3) {
           const siren = this.ctx.createOscillator();
           const sGain = this.ctx.createGain();
@@ -819,10 +817,11 @@
     let stepIndex = 0;
     let currentRoundConfirmed = false;
     let results = [null, null, null, null];
+    let currentPicked = [];
     let isSpinning = false;
+    let abortRun = false;
     let activeIntervals = [];
     let activeTimeouts = [];
-    let abortRun = false;
 
     const headerSub = document.getElementById("headerSub");
     const screenSetup = document.getElementById("screenSetup");
@@ -876,6 +875,7 @@
       clearAllTimers();
       stepIndex = 0;
       currentRoundConfirmed = false;
+      currentPicked = [];
       results = [null, null, null, null];
       document.getElementById("previewBox").style.display = "none";
       renderCurrentMachine();
@@ -885,8 +885,7 @@
     document.getElementById("goSlotBtn").addEventListener("click", beginSlotSession);
     document.getElementById("redrawBtn").addEventListener("click", beginSlotSession);
     document.getElementById("backToSetupBtn").addEventListener("click", () => {
-      if (isSpinning) return;
-      gotoScreen(screenSetup);
+      if (!isSpinning) gotoScreen(screenSetup);
     });
     document.getElementById("restartSetupBtn").addEventListener("click", () => gotoScreen(screenSetup));
 
@@ -904,17 +903,18 @@
         return `<div class="${cls}"></div>`;
       }).join("");
 
-      const makeReels = (list, unitType, colsClass) => {
-        return `<div class="reel-row ${colsClass}">` + list.map((m) => {
+      const makeReels = (list, unitType, colsClass, startIdx) => {
+        return `<div class="reel-row ${colsClass}">` + list.map((m, localIdx) => {
+          const globalIdx = startIdx + localIdx;
           if (!m) {
-            return `<div class="reel" data-unit="${unitType}">
+            return `<div class="reel" data-idx="${globalIdx}" data-unit="${unitType}">
               <div class="r-grp">---</div>
               <div class="r-nm">？</div>
             </div>`;
           }
-          const isOshi = oshiName && m.name === oshiName && !m.isMe;
+          const isOshi = Boolean(oshiName && m.name === oshiName && !m.isMe);
           const cls = ["reel", "locked", m.isMe ? "is-me" : "", isOshi ? "is-oshi" : ""].join(" ");
-          return `<div class="${cls}" data-unit="${unitType}">
+          return `<div class="${cls}" data-idx="${globalIdx}" data-unit="${unitType}">
             ${isOshi ? '<span class="oshi-mark">推し</span>' : ""}
             <div class="r-grp">${m.group}</div>
             <div class="r-nm">${m.name}</div>
@@ -930,18 +930,23 @@
       machineWindow.innerHTML = `
         <div class="band">
           <div class="band-label c-solo">👑 ソロ（1名）</div>
-          ${makeReels(soloData, "solo", "cols-1")}
+          ${makeReels(soloData, "solo", "cols-1", 0)}
         </div>
         <div class="band">
           <div class="band-label c-trio">✨ トリオ（3名）</div>
-          ${makeReels(trioData, "trio", "cols-3")}
+          ${makeReels(trioData, "trio", "cols-3", 1)}
         </div>
         <div class="band">
           <div class="band-label c-multi">🔥 ${cfg.multiLabel}</div>
-          ${makeReels(multiData, cfg.unitType, multiCols)}
+          ${makeReels(multiData, cfg.unitType, multiCols, 4)}
         </div>
       `;
 
+      updateActionButtonLabel();
+    }
+
+    function updateActionButtonLabel() {
+      const cfg = SHOWS[stepIndex];
       actionBtn.classList.remove("next-mode", "finish-mode");
       if (currentRoundConfirmed) {
         if (stepIndex < SHOWS.length - 1) {
@@ -981,8 +986,8 @@
       });
     }
 
-    // 推し演出を完了するまで待機し、終わったらresolveする
-    function runOshiCutinAndWait(oshiName, unitType) {
+    // 選択された推しメンの名前をそのまま表示して演出完了まで待つ
+    function runOshiCutinAndWait(memberName, unitType) {
       return new Promise((resolve) => {
         if (abortRun) return resolve();
         const overlay = document.getElementById("pachinkoOverlay");
@@ -1010,7 +1015,7 @@
             overlay.innerHTML = `
               <div class="cutin-banner">
                 <div class="cutin-main rainbow-solo">${caption}</div>
-                <div class="cutin-name">👑 ${oshiName} 👑</div>
+                <div class="cutin-name">👑 ${memberName} 👑</div>
               </div>
             `;
             sfx.playAggressiveFlash(4, () => {
@@ -1024,7 +1029,7 @@
           overlay.innerHTML = `
             <div class="cutin-banner">
               <div class="cutin-main">${caption}</div>
-              <div class="cutin-name">★ ${oshiName} ★</div>
+              <div class="cutin-name">★ ${memberName} ★</div>
             </div>
           `;
           overlay.style.display = "flex";
@@ -1036,7 +1041,47 @@
       });
     }
 
-    // 1枠ずつ順番に回し、推しメンなら回転時間を約2倍にしてから演出完了まで待つシーケンシャル抽選
+    function startReelSpin(el, fullPool, isOshiTarget) {
+      el.classList.remove("locked", "is-me", "is-oshi", "oshi-long-spin");
+      const oldMark = el.querySelector(".oshi-mark");
+      if (oldMark) oldMark.remove();
+      el.classList.add("spinning");
+      if (isOshiTarget) el.classList.add("oshi-long-spin");
+
+      let tick = 0;
+      const id = setInterval(() => {
+        const rand = fullPool[Math.floor(Math.random() * fullPool.length)];
+        el.querySelector(".r-grp").textContent = rand.group;
+        el.querySelector(".r-nm").textContent = rand.name;
+        tick++;
+        if (tick % 2 === 0) sfx.playTick();
+      }, 45);
+      activeIntervals.push(id);
+      return id;
+    }
+
+    function stopReelAndSetMember(el, intervalId, member, oshiName, isLast) {
+      clearInterval(intervalId);
+      el.classList.remove("spinning", "oshi-long-spin");
+      el.classList.add("locked");
+
+      const isOshi = Boolean(oshiName && member.name === oshiName && !member.isMe);
+      if (member.isMe) el.classList.add("is-me");
+      if (isOshi) {
+        el.classList.add("is-oshi");
+        if (!el.querySelector(".oshi-mark")) {
+          el.insertAdjacentHTML("afterbegin", '<span class="oshi-mark">推し</span>');
+        }
+      } else {
+        sfx.playStop(isLast);
+      }
+
+      el.querySelector(".r-grp").textContent = member.group;
+      el.querySelector(".r-nm").textContent = member.name;
+      return isOshi;
+    }
+
+    // ソロ → トリオ → カルテット/クインテットの順で1枠ずつ順番に停止＆確定
     async function startRoundSpin() {
       if (isSpinning) return;
       sfx.init();
@@ -1050,7 +1095,7 @@
       const fullPool = getPool();
       const oshiName = oshiSelect.value;
 
-      // 重複なし（全4公演通じて固定）
+      // 全4公演を通じて重複なし
       const usedNames = new Set();
       results.forEach((r, idx) => {
         if (r && idx !== stepIndex) {
@@ -1060,69 +1105,43 @@
       const pool = fullPool.filter((m) => !usedNames.has(m.name));
 
       const total = 1 + 3 + cfg.multiCount;
-      const picked = shuffleArray(pool).slice(0, total);
+      currentPicked = shuffleArray(pool).slice(0, total);
       results[stepIndex] = {
         title: cfg.title,
         multiLabel: cfg.multiLabel,
-        solo: picked[0],
-        trio: picked.slice(1, 4),
-        multi: picked.slice(4)
+        solo: currentPicked[0],
+        trio: currentPicked.slice(1, 4),
+        multi: currentPicked.slice(4)
       };
 
+      // 未確定状態で枠を用意（インデックス 0:ソロ, 1..3:トリオ, 4..:マルチ）
+      const tempResults = results[stepIndex];
+      results[stepIndex] = null;
       renderCurrentMachine();
+      results[stepIndex] = tempResults;
+
       const reelEls = Array.from(machineWindow.querySelectorAll(".reel"));
-      let tick = 0;
 
-      // 全リール回転開始
-      reelEls.forEach((el, idx) => {
-        el.classList.remove("locked", "is-me", "is-oshi", "oshi-long-spin");
-        const oldMark = el.querySelector(".oshi-mark");
-        if (oldMark) oldMark.remove();
-        el.classList.add("spinning");
-
-        const interval = setInterval(() => {
-          const rand = fullPool[Math.floor(Math.random() * fullPool.length)];
-          el.querySelector(".r-grp").textContent = rand.group;
-          el.querySelector(".r-nm").textContent = rand.name;
-          if (idx === 0) {
-            tick++;
-            if (tick % 2 === 0) sfx.playTick();
-          }
-        }, 45);
-        activeIntervals.push(interval);
-      });
-
-      // 1枠ずつ順番に停止（推しメンは通常の約2倍回転→演出完了後に次の枠へ）
+      // 1枠ずつ順番に回して止める
       for (let i = 0; i < reelEls.length; i++) {
         if (abortRun) break;
         const el = reelEls[i];
-        const member = picked[i];
+        const member = currentPicked[i];
         const isOshi = Boolean(oshiName && member.name === oshiName && !member.isMe);
-        const normalSpinTime = 240;
-        const spinDuration = isOshi ? normalSpinTime * 2.2 : normalSpinTime;
+        const baseTime = i === 0 ? 520 : 340;
+        const spinTime = isOshi ? baseTime * 2.2 : baseTime;
 
-        if (isOshi) {
-          el.classList.add("oshi-long-spin");
+        const intervalId = startReelSpin(el, fullPool, isOshi);
+        await waitMs(spinTime);
+        if (abortRun) {
+          clearInterval(intervalId);
+          break;
         }
 
-        await waitMs(spinDuration);
-        if (abortRun) break;
-
-        el.classList.remove("spinning", "oshi-long-spin");
-        el.classList.add("locked");
-        if (member.isMe) el.classList.add("is-me");
-        if (isOshi) {
-          el.classList.add("is-oshi");
-          el.insertAdjacentHTML("afterbegin", '<span class="oshi-mark">推し</span>');
-        }
-        el.querySelector(".r-grp").textContent = member.group;
-        el.querySelector(".r-nm").textContent = member.name;
-
-        if (isOshi) {
-          // 演出が終わるまで他の抽選進行を待機
+        const hitOshi = stopReelAndSetMember(el, intervalId, member, oshiName, i === reelEls.length - 1);
+        if (hitOshi) {
+          // 推しメン演出が終わるまで次の枠の回転・確定を待機
           await runOshiCutinAndWait(member.name, el.dataset.unit);
-        } else {
-          sfx.playStop(i === reelEls.length - 1);
         }
       }
 
@@ -1135,31 +1154,19 @@
 
       progressDots.children[stepIndex].classList.remove("active");
       progressDots.children[stepIndex].classList.add("done");
-
-      actionBtn.classList.remove("next-mode", "finish-mode");
-      if (stepIndex < SHOWS.length - 1) {
-        actionBtn.textContent = `▶ 次の回へ（${SHOWS[stepIndex + 1].title}）`;
-        actionBtn.classList.add("next-mode");
-      } else {
-        actionBtn.textContent = "🎉 結果一覧を見る";
-        actionBtn.classList.add("finish-mode");
-      }
+      updateActionButtonLabel();
     }
 
-    // 「すぐ確定」ボタン押下時は現在の抽選結果を即座に全枠反映して終了
     stopBtn.addEventListener("click", () => {
-      if (!isSpinning) return;
+      if (!isSpinning || !currentPicked.length) return;
       abortRun = true;
       clearAllTimers();
       document.getElementById("pachinkoOverlay").style.display = "none";
 
       const oshiName = oshiSelect.value;
-      const r = results[stepIndex];
-      const flat = [r.solo, ...r.trio, ...r.multi];
       const reelEls = Array.from(machineWindow.querySelectorAll(".reel"));
-
       reelEls.forEach((el, idx) => {
-        const m = flat[idx];
+        const m = currentPicked[idx];
         el.classList.remove("spinning", "oshi-long-spin");
         el.classList.add("locked");
         const isOshi = Boolean(oshiName && m.name === oshiName && !m.isMe);
@@ -1183,15 +1190,7 @@
 
       progressDots.children[stepIndex].classList.remove("active");
       progressDots.children[stepIndex].classList.add("done");
-
-      actionBtn.classList.remove("next-mode", "finish-mode");
-      if (stepIndex < SHOWS.length - 1) {
-        actionBtn.textContent = `▶ 次の回へ（${SHOWS[stepIndex + 1].title}）`;
-        actionBtn.classList.add("next-mode");
-      } else {
-        actionBtn.textContent = "🎉 結果一覧を見る";
-        actionBtn.classList.add("finish-mode");
-      }
+      updateActionButtonLabel();
     });
 
     actionBtn.addEventListener("click", () => {
@@ -1201,6 +1200,7 @@
       } else if (stepIndex < SHOWS.length - 1) {
         stepIndex++;
         currentRoundConfirmed = false;
+        currentPicked = [];
         renderCurrentMachine();
       } else {
         renderResultList();
@@ -1214,7 +1214,7 @@
       const card = document.getElementById("resultListCard");
       card.innerHTML = `<span class="label">📋 抽選結果一覧</span>` + valid.map((r) => {
         const fmt = (arr) => arr.map((m) => {
-          const isOshi = oshiName && m.name === oshiName && !m.isMe;
+          const isOshi = Boolean(oshiName && m.name === oshiName && !m.isMe);
           if (m.isMe) return `<strong style="color:#34d399;">★${m.name}</strong>`;
           if (isOshi) return `<strong style="color:#fbbf24;">👑${m.name}</strong>`;
           return m.name;
@@ -1284,7 +1284,7 @@
             ctx.fillText(label, 72, y);
             let curX = 300;
             members.forEach((m) => {
-              const isOshi = oshiName && m.name === oshiName && !m.isMe;
+              const isOshi = Boolean(oshiName && m.name === oshiName && !m.isMe);
               const txt = m.isMe ? "★" + m.name : isOshi ? "👑" + m.name : m.name;
               ctx.font = (m.isMe || isOshi) ? "900 25px sans-serif" : "700 24px sans-serif";
               ctx.fillStyle = m.isMe ? "#34d399" : isOshi ? "#fbbf24" : "#f8fafc";
