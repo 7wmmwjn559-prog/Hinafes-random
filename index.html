@@ -621,10 +621,10 @@
       ];
 
       const SHOWS = [
-        { title: "1日目 1回目公演", confirmText: "カルテット確定！", multiLabel: "カルテット（5名）", multiCount: 5, unitType: "quartet" },
-        { title: "1日目 2回目公演", confirmText: "クインテット確定！", multiLabel: "クインテット（4名）", multiCount: 4, unitType: "quintet" },
-        { title: "2日目 1回目公演", confirmText: "クインテット確定！", multiLabel: "クインテット（4名）", multiCount: 4, unitType: "quintet" },
-        { title: "2日目 2回目公演", confirmText: "カルテット確定！", multiLabel: "カルテット（5名）", multiCount: 5, unitType: "quartet" }
+        { title: "1日目 1回目公演", confirmText: "カルテット確定！", multiLabel: "カルテット（4名）", multiCount: 4, unitType: "quartet" },
+        { title: "1日目 2回目公演", confirmText: "クインテット確定！", multiLabel: "クインテット（5名）", multiCount: 5, unitType: "quintet" },
+        { title: "2日目 1回目公演", confirmText: "クインテット確定！", multiLabel: "クインテット（5名）", multiCount: 5, unitType: "quintet" },
+        { title: "2日目 2回目公演", confirmText: "カルテット確定！", multiLabel: "カルテット（4名）", multiCount: 4, unitType: "quartet" }
       ];
 
       class DopagakiAudio {
@@ -989,7 +989,7 @@
           document.body.classList.add("shake-screen");
 
           const cfg = SHOWS[stepIndex];
-          const levelMap = { quartet: 1, quintet: 2, trio: 3, solo: 4 };
+          const levelMap = { quintet: 1, quartet: 2, trio: 3, solo: 4 };
           const level = levelMap[unitType] || 1;
           const caption = unitType === "solo" ? "ソロ確定！" : unitType === "trio" ? "トリオ確定！" : cfg.confirmText;
 
