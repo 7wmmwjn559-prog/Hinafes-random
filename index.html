@@ -22,11 +22,16 @@
       background: radial-gradient(circle at top, #24184d 0%, var(--bg) 68%);
       color: var(--text);
       min-height: 100vh;
-      padding: 12px 12px 40px;
+      padding: 12px 12px 44px;
       overflow-x: hidden;
     }
     body.shake-screen {
-      animation: screenShake 0.55s cubic-bezier(.36,.07,.19,.97) both;
+      animation: screenShake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    body.sakibale-flash .cabinet {
+      box-shadow: 0 0 36px rgba(255, 30, 80, 0.95), inset 0 0 24px rgba(255, 30, 80, 0.55);
+      border-color: #ff2a5f;
+      animation: sakibalePulse 0.12s infinite alternate;
     }
     .container {
       max-width: 660px;
@@ -158,13 +163,14 @@
       border-radius: 20px;
       padding: 14px;
       box-shadow: 0 16px 38px rgba(0,0,0,0.6);
+      transition: box-shadow 0.15s, border-color 0.15s;
     }
     .cabinet-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .round-badge {
       background: rgba(255, 30, 122, 0.2);
@@ -175,6 +181,20 @@
       padding: 5px 12px;
       border-radius: 999px;
     }
+    .bale-status {
+      min-height: 22px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #fda4af;
+      letter-spacing: 0.04em;
+    }
+    .bale-status.hot {
+      color: #fef08a;
+      text-shadow: 0 0 12px rgba(255, 30, 122, 0.95);
+    }
+
     .progress-dots {
       display: flex;
       gap: 5px;
@@ -239,8 +259,8 @@
     .reel.oshi-long-spin {
       border-color: #ff1e7a;
       background: #280a22;
-      box-shadow: inset 0 0 20px rgba(255, 30, 122, 0.85), 0 0 16px rgba(251, 191, 36, 0.65);
-      animation: hotPulse 0.14s infinite alternate;
+      box-shadow: inset 0 0 22px rgba(255, 30, 122, 0.9), 0 0 18px rgba(251, 191, 36, 0.75);
+      animation: hotPulse 0.12s infinite alternate;
     }
     .reel.locked {
       border-color: #64748b;
@@ -256,8 +276,8 @@
       background: linear-gradient(#171b2e, #171b2e) padding-box,
                   linear-gradient(90deg, #ff0055, #ffcc00, #00ff99, #00ccff, #cc00ff, #ff0055) border-box;
       background-size: 300% 300%;
-      animation: rainbowBorder 1.1s linear infinite;
-      box-shadow: 0 0 22px rgba(255, 204, 0, 0.9);
+      animation: rainbowBorder 1.0s linear infinite;
+      box-shadow: 0 0 24px rgba(255, 204, 0, 0.95);
     }
     .r-grp {
       font-size: 0.58rem;
@@ -323,6 +343,7 @@
       display: none;
     }
 
+    /* パチンコ・ドパガキ演出オーバーレイ */
     #pachinkoOverlay {
       position: fixed;
       inset: 0;
@@ -332,15 +353,65 @@
       align-items: center;
       justify-content: center;
       flex-direction: column;
+      overflow: hidden;
     }
     #pachinkoOverlay.dark-silence {
       background: #000 !important;
       animation: none !important;
     }
-    #pachinkoOverlay.lv1 { background: radial-gradient(circle, rgba(239,68,68,0.75) 0%, rgba(0,0,0,0.9) 80%); animation: flashRed 0.14s infinite alternate; }
-    #pachinkoOverlay.lv2 { background: radial-gradient(circle, rgba(251,191,36,0.82) 0%, rgba(0,0,0,0.92) 80%); animation: flashGold 0.11s infinite alternate; }
-    #pachinkoOverlay.lv3 { background: radial-gradient(circle, rgba(255,30,122,0.82) 0%, rgba(0,0,0,0.94) 80%); animation: flashRainbow 0.085s infinite; }
-    #pachinkoOverlay.lv4 { background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,0,102,0.9) 42%, rgba(0,0,0,0.97) 85%); animation: flashRainbow 0.065s infinite; }
+    #pachinkoOverlay.rainbow-door-open {
+      background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(255,0,120,0.85) 45%, rgba(0,0,0,0.96) 90%);
+      animation: flashRainbow 0.07s infinite;
+    }
+    .door-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rainbow-door-left, .rainbow-door-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: repeating-linear-gradient(
+        90deg,
+        #ff0055 0%,
+        #ff9900 16%,
+        #ffee00 32%,
+        #00ff88 48%,
+        #00ccff 64%,
+        #bb00ff 80%,
+        #ff0055 100%
+      );
+      background-size: 200% 100%;
+      border: 4px solid #fff;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.9);
+      z-index: 3;
+    }
+    .rainbow-door-left {
+      left: 0;
+      animation: openDoorLeft 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .rainbow-door-right {
+      right: 0;
+      animation: openDoorRight 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .door-reveal {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.75);
+      animation: revealSoloInner 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+    }
+
+    #pachinkoOverlay.lv1 { background: radial-gradient(circle, rgba(239,68,68,0.78) 0%, rgba(0,0,0,0.92) 82%); animation: flashRed 0.13s infinite alternate; }
+    #pachinkoOverlay.lv2 { background: radial-gradient(circle, rgba(251,191,36,0.85) 0%, rgba(0,0,0,0.93) 82%); animation: flashGold 0.1s infinite alternate; }
+    #pachinkoOverlay.lv3 { background: radial-gradient(circle, rgba(255,30,122,0.85) 0%, rgba(0,0,0,0.95) 82%); animation: flashRainbow 0.08s infinite; }
 
     .cutin-banner {
       width: 100%;
@@ -349,17 +420,17 @@
       border-top: 4px solid #fff;
       border-bottom: 4px solid #fff;
       box-shadow: 0 0 65px rgba(255,255,255,1);
-      animation: zoomCutin 0.25s cubic-bezier(0.17, 0.89, 0.32, 1.32);
+      animation: zoomCutin 0.22s cubic-bezier(0.17, 0.89, 0.32, 1.32);
     }
     .lv1 .cutin-banner { background: linear-gradient(90deg, #7f1d1d, #ef4444, #dc2626, #7f1d1d); }
     .lv2 .cutin-banner { background: linear-gradient(90deg, #92400e, #fbbf24, #fef08a, #fbbf24, #92400e); }
-    .lv3 .cutin-banner, .lv4 .cutin-banner {
+    .lv3 .cutin-banner, .rainbow-door-open .cutin-banner {
       background: linear-gradient(90deg, #ff0055, #ff9900, #ffee00, #00ff88, #00ccff, #bb00ff, #ff0055);
       background-size: 200% auto;
-      animation: rainbowSlide 0.32s linear infinite, zoomCutin 0.25s cubic-bezier(0.17, 0.89, 0.32, 1.32);
+      animation: rainbowSlide 0.28s linear infinite, zoomCutin 0.22s cubic-bezier(0.17, 0.89, 0.32, 1.32);
     }
     .cutin-main {
-      font-size: 2.4rem;
+      font-size: 2.35rem;
       font-weight: 900;
       color: #fff;
       text-shadow: 0 3px 0 #000, 0 0 26px #ff0055, 0 0 45px #fbbf24;
@@ -367,19 +438,19 @@
     }
     .lv2 .cutin-main { color: #000; text-shadow: 0 0 10px #fff; }
     .rainbow-solo {
-      font-size: 2.75rem;
+      font-size: 2.8rem;
       background: linear-gradient(90deg, #ff1e7a, #fbbf24, #34d399, #22d3ee, #c084fc, #ff1e7a);
       background-size: 250% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 24px #fff);
-      animation: rainbowSlide 0.25s linear infinite;
+      filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 26px #fff);
+      animation: rainbowSlide 0.22s linear infinite;
     }
     .cutin-name {
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 900;
       color: #fef08a;
-      text-shadow: 0 2px 6px #000;
+      text-shadow: 0 2px 8px #000;
     }
 
     .result-show-card {
@@ -388,6 +459,10 @@
       border-radius: 12px;
       padding: 11px 12px;
       margin-bottom: 10px;
+    }
+    .result-show-card.oshi-hit {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
     }
     .result-show-card:last-child { margin-bottom: 0; }
     .result-show-title { font-size: 0.9rem; font-weight: 900; color: var(--gold); margin-bottom: 5px; }
@@ -436,27 +511,31 @@
 
     @keyframes fadeScreen { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes reelPop { 0% { transform: scale(1.16); } 100% { transform: scale(1); } }
-    @keyframes hotPulse { from { transform: scale(1); } to { transform: scale(1.03); } }
+    @keyframes hotPulse { from { transform: scale(1); } to { transform: scale(1.04); } }
     @keyframes rainbowBorder { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
     @keyframes rainbowSlide { 0% { background-position: 0% center; } 100% { background-position: 250% center; } }
     @keyframes zoomCutin { 0% { transform: scale(0.2) skewX(-20deg); opacity: 0; } 100% { transform: scale(1) skewX(0deg); opacity: 1; } }
-    @keyframes flashRed { from { background-color: rgba(239,68,68,0.3); } to { background-color: rgba(239,68,68,0.72); } }
-    @keyframes flashGold { from { background-color: rgba(251,191,36,0.3); } to { background-color: rgba(251,191,36,0.75); } }
+    @keyframes sakibalePulse { from { transform: scale(1); } to { transform: scale(1.015); } }
+    @keyframes openDoorLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-102%); } }
+    @keyframes openDoorRight { 0% { transform: translateX(0); } 100% { transform: translateX(102%); } }
+    @keyframes revealSoloInner { 0% { opacity: 0; transform: scale(0.75); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes flashRed { from { background-color: rgba(239,68,68,0.35); } to { background-color: rgba(239,68,68,0.78); } }
+    @keyframes flashGold { from { background-color: rgba(251,191,36,0.35); } to { background-color: rgba(251,191,36,0.82); } }
     @keyframes flashRainbow {
-      0% { background-color: rgba(255,0,85,0.6); }
-      33% { background-color: rgba(255,230,0,0.6); }
-      66% { background-color: rgba(0,230,255,0.6); }
-      100% { background-color: rgba(185,0,255,0.6); }
+      0% { background-color: rgba(255,0,85,0.68); }
+      33% { background-color: rgba(255,230,0,0.68); }
+      66% { background-color: rgba(0,230,255,0.68); }
+      100% { background-color: rgba(185,0,255,0.68); }
     }
     @keyframes screenShake {
       0%, 100% { transform: translate(0, 0); }
-      12% { transform: translate(-11px, -8px); }
-      24% { transform: translate(11px, 8px); }
-      36% { transform: translate(-10px, 7px); }
-      48% { transform: translate(10px, -7px); }
-      60% { transform: translate(-8px, 5px); }
-      72% { transform: translate(8px, -5px); }
-      84% { transform: translate(-4px, 3px); }
+      12% { transform: translate(-12px, -9px); }
+      24% { transform: translate(12px, 9px); }
+      36% { transform: translate(-11px, 8px); }
+      48% { transform: translate(11px, -8px); }
+      60% { transform: translate(-9px, 6px); }
+      72% { transform: translate(9px, -6px); }
+      84% { transform: translate(-5px, 4px); }
     }
   </style>
 </head>
@@ -475,7 +554,7 @@
     <section class="screen active" id="screenSetup">
       <div class="card">
         <div class="box">
-          <span class="label" style="margin-bottom:0;">① 推しメン設定（当選で激アツ演出）</span>
+          <span class="label" style="margin-bottom:0;">① 推しメン設定（当選でドパガキ演出）</span>
           <select id="oshiSelect">
             <option value="">推しを設定しない</option>
           </select>
@@ -502,6 +581,8 @@
           <span class="round-badge" id="roundBadge">1日目 1回目公演</span>
           <button type="button" class="btn-sub" id="backToSetupBtn">⚙ 設定に戻る</button>
         </div>
+
+        <div class="bale-status" id="baleStatus"></div>
 
         <div class="progress-dots" id="progressDots">
           <div class="dot active"></div>
@@ -633,6 +714,7 @@
         constructor() {
           this.ctx = null;
           this.enabled = true;
+          this.kakusenTimer = null;
         }
         init() {
           try {
@@ -645,11 +727,11 @@
             }
           } catch (e) {}
         }
-        makeHardClipCurve(gainAmount = 0.85) {
+        makeHardClipCurve(gainAmount = 0.9) {
           const samples = 44100;
           const curve = new Float32Array(samples);
           for (let i = 0; i < samples; i++) {
-            const x = ((i * 2) / samples - 1) * (1 + gainAmount * 14);
+            const x = ((i * 2) / samples - 1) * (1 + gainAmount * 16);
             curve[i] = Math.max(-1, Math.min(1, x));
           }
           return curve;
@@ -663,8 +745,8 @@
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
             osc.type = "square";
-            osc.frequency.setValueAtTime(780 + Math.random() * 340, now);
-            gain.gain.setValueAtTime(0.065, now);
+            osc.frequency.setValueAtTime(820 + Math.random() * 380, now);
+            gain.gain.setValueAtTime(0.075, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
             osc.connect(gain);
             gain.connect(this.ctx.destination);
@@ -679,24 +761,50 @@
           try {
             const now = this.ctx.currentTime;
             const shaper = this.ctx.createWaveShaper();
-            shaper.curve = this.makeHardClipCurve(0.45);
+            shaper.curve = this.makeHardClipCurve(0.5);
             shaper.connect(this.ctx.destination);
 
-            const notes = isLast ? [587.33, 880, 1174.66, 1760] : [783.99, 1174.66];
+            const notes = isLast ? [659.25, 987.77, 1318.51, 1975.53] : [880, 1318.51];
             notes.forEach((freq, i) => {
               const osc = this.ctx.createOscillator();
               const gain = this.ctx.createGain();
               osc.type = "sawtooth";
-              osc.frequency.setValueAtTime(freq, now + i * 0.035);
-              gain.gain.setValueAtTime(0.22, now + i * 0.035);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.035 + 0.18);
+              osc.frequency.setValueAtTime(freq, now + i * 0.032);
+              gain.gain.setValueAtTime(0.26, now + i * 0.032);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.032 + 0.18);
               osc.connect(gain);
               gain.connect(shaper);
-              osc.start(now + i * 0.035);
-              osc.stop(now + i * 0.035 + 0.2);
+              osc.start(now + i * 0.032);
+              osc.stop(now + i * 0.032 + 0.2);
             });
           } catch (e) {}
         }
+        // レバーオン先バレ「ポキュン！」
+        playSakibale() {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            const shaper = this.ctx.createWaveShaper();
+            shaper.curve = this.makeHardClipCurve(0.85);
+            shaper.connect(this.ctx.destination);
+
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(1400, now);
+            osc.frequency.exponentialRampToValueAtTime(3800, now + 0.09);
+            osc.frequency.exponentialRampToValueAtTime(2200, now + 0.24);
+            gain.gain.setValueAtTime(0.6, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.connect(gain);
+            gain.connect(shaper);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          } catch (e) {}
+        }
+        // 暗転前の重低音ドロップ
         playLowDrop() {
           if (!this.enabled) return;
           this.init();
@@ -706,51 +814,65 @@
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
             osc.type = "sawtooth";
-            osc.frequency.setValueAtTime(125, now);
-            osc.frequency.exponentialRampToValueAtTime(28, now + 0.85);
-            gain.gain.setValueAtTime(0.55, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+            osc.frequency.setValueAtTime(135, now);
+            osc.frequency.exponentialRampToValueAtTime(25, now + 0.95);
+            gain.gain.setValueAtTime(0.7, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
             osc.connect(gain);
             gain.connect(this.ctx.destination);
             osc.start(now);
-            osc.stop(now + 0.92);
+            osc.stop(now + 1.02);
           } catch (e) {}
         }
-        playAggressiveFlash(level, callback) {
+        // 虹色の扉開放＆ドパガキ爆音（キュイン連打＋サイレン＋やまびこ）
+        playRainbowDoorBlast(level, callback) {
           const finish = () => {
             if (callback) callback();
           };
           if (!this.enabled) {
-            setTimeout(finish, 650);
+            setTimeout(finish, level === 4 ? 1750 : 950);
             return;
           }
           this.init();
           if (!this.ctx) {
-            setTimeout(finish, 650);
+            setTimeout(finish, level === 4 ? 1750 : 950);
             return;
           }
-          const dur = level === 4 ? 1.55 : level === 3 ? 1.05 : 0.75;
+          const dur = level === 4 ? 1.85 : level === 3 ? 1.25 : 0.85;
           try {
             const now = this.ctx.currentTime;
             const shaper = this.ctx.createWaveShaper();
-            shaper.curve = this.makeHardClipCurve(level === 4 ? 0.95 : 0.7);
+            shaper.curve = this.makeHardClipCurve(level === 4 ? 1.0 : 0.78);
+
+            // ディレイ（やまびこ感）
+            const delay = this.ctx.createDelay(0.5);
+            delay.delayTime.setValueAtTime(0.11, now);
+            const fb = this.ctx.createGain();
+            fb.gain.setValueAtTime(0.32, now);
+            delay.connect(fb);
+            fb.connect(delay);
+
             const master = this.ctx.createGain();
-            master.gain.setValueAtTime(level === 4 ? 0.65 : 0.48, now);
+            master.gain.setValueAtTime(level === 4 ? 0.78 : 0.55, now);
             shaper.connect(master);
+            shaper.connect(delay);
+            delay.connect(master);
             master.connect(this.ctx.destination);
 
+            // 超重低音キック
             const kick = this.ctx.createOscillator();
             const kGain = this.ctx.createGain();
             kick.type = "sine";
-            kick.frequency.setValueAtTime(175, now);
-            kick.frequency.exponentialRampToValueAtTime(26, now + 0.6);
-            kGain.gain.setValueAtTime(0.85, now);
-            kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+            kick.frequency.setValueAtTime(190, now);
+            kick.frequency.exponentialRampToValueAtTime(24, now + 0.75);
+            kGain.gain.setValueAtTime(0.95, now);
+            kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
             kick.connect(kGain);
             kGain.connect(this.ctx.destination);
             kick.start(now);
-            kick.stop(now + 0.66);
+            kick.stop(now + 0.82);
 
+            // 高域クラッシュノイズ
             const len = Math.floor(this.ctx.sampleRate * dur);
             const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
             const ch = buf.getChannelData(0);
@@ -760,63 +882,112 @@
             const nGain = this.ctx.createGain();
             noise.buffer = buf;
             hp.type = "highpass";
-            hp.frequency.setValueAtTime(2100, now);
-            nGain.gain.setValueAtTime(0.6, now);
+            hp.frequency.setValueAtTime(2200, now);
+            nGain.gain.setValueAtTime(0.7, now);
             nGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
             noise.connect(hp);
             hp.connect(nGain);
             nGain.connect(shaper);
             noise.start(now);
 
-            const hits = level === 4 ? 8 : level === 3 ? 5 : level === 2 ? 4 : 3;
+            // キュイン連打
+            const hits = level === 4 ? 11 : level === 3 ? 6 : level === 2 ? 4 : 3;
+            const stepGap = level === 4 ? 0.11 : 0.12;
             for (let h = 0; h < hits; h++) {
-              const t = now + h * 0.1;
+              const t = now + h * stepGap;
               const osc = this.ctx.createOscillator();
               const hGain = this.ctx.createGain();
               osc.type = "sawtooth";
-              osc.frequency.setValueAtTime(1600 + level * 280, t);
-              osc.frequency.exponentialRampToValueAtTime(4200, t + 0.085);
-              hGain.gain.setValueAtTime(0.45, t);
-              hGain.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
+              osc.frequency.setValueAtTime(1500 + level * 260, t);
+              osc.frequency.exponentialRampToValueAtTime(4400, t + 0.095);
+              hGain.gain.setValueAtTime(0.55, t);
+              hGain.gain.exponentialRampToValueAtTime(0.001, t + 0.105);
               osc.connect(hGain);
               hGain.connect(shaper);
               osc.start(t);
-              osc.stop(t + 0.1);
+              osc.stop(t + 0.11);
             }
 
+            // 脳汁サイレン
             if (level >= 3) {
               const siren = this.ctx.createOscillator();
               const sGain = this.ctx.createGain();
               siren.type = "sawtooth";
-              const sDur = level === 4 ? 1.85 : 1.1;
-              siren.frequency.setValueAtTime(800, now + 0.08);
-              siren.frequency.linearRampToValueAtTime(2600, now + 0.08 + sDur * 0.45);
-              siren.frequency.linearRampToValueAtTime(900, now + 0.08 + sDur * 0.8);
-              siren.frequency.linearRampToValueAtTime(3100, now + 0.08 + sDur);
-              sGain.gain.setValueAtTime(0.38, now + 0.08);
-              sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08 + sDur);
+              const sDur = level === 4 ? 1.8 : 1.15;
+              siren.frequency.setValueAtTime(750, now + 0.05);
+              siren.frequency.linearRampToValueAtTime(2900, now + 0.05 + sDur * 0.45);
+              siren.frequency.linearRampToValueAtTime(850, now + 0.05 + sDur * 0.78);
+              siren.frequency.linearRampToValueAtTime(3500, now + 0.05 + sDur);
+              sGain.gain.setValueAtTime(0.45, now + 0.05);
+              sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05 + sDur);
               siren.connect(sGain);
               sGain.connect(shaper);
-              siren.start(now + 0.08);
-              siren.stop(now + 0.08 + sDur);
+              siren.start(now + 0.05);
+              siren.stop(now + 0.05 + sDur);
             }
 
+            // ファンファーレ和音
             const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093];
             chord.forEach((freq, idx) => {
               const osc = this.ctx.createOscillator();
               const cGain = this.ctx.createGain();
               osc.type = "sawtooth";
-              const st = now + 0.2 + idx * 0.035;
+              const st = now + 0.15 + idx * 0.03;
               osc.frequency.setValueAtTime(freq, st);
-              cGain.gain.setValueAtTime(0.28, st);
-              cGain.gain.exponentialRampToValueAtTime(0.001, st + 1.25);
+              cGain.gain.setValueAtTime(0.32, st);
+              cGain.gain.exponentialRampToValueAtTime(0.001, st + 1.35);
               osc.connect(cGain);
               cGain.connect(shaper);
               osc.start(st);
-              osc.stop(st + 1.3);
+              osc.stop(st + 1.4);
             });
           } catch (e) {}
           setTimeout(finish, Math.round(dur * 1000));
+        }
+        // ソロ推し確定後の確変ビート
+        startKakusenLoop() {
+          this.stopKakusenLoop();
+          if (!this.enabled) return;
+          let beat = 0;
+          this.kakusenTimer = setInterval(() => {
+            if (!this.enabled) return;
+            this.init();
+            if (!this.ctx) return;
+            try {
+              const now = this.ctx.currentTime;
+              const bass = this.ctx.createOscillator();
+              const bGain = this.ctx.createGain();
+              bass.type = "sawtooth";
+              const freqs = [130.81, 130.81, 155.56, 174.61];
+              bass.frequency.setValueAtTime(freqs[beat % freqs.length], now);
+              bGain.gain.setValueAtTime(0.14, now);
+              bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+              bass.connect(bGain);
+              bGain.connect(this.ctx.destination);
+              bass.start(now);
+              bass.stop(now + 0.12);
+
+              if (beat % 2 === 1) {
+                const hat = this.ctx.createOscillator();
+                const hGain = this.ctx.createGain();
+                hat.type = "square";
+                hat.frequency.setValueAtTime(3400, now);
+                hGain.gain.setValueAtTime(0.05, now);
+                hGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                hat.connect(hGain);
+                hGain.connect(this.ctx.destination);
+                hat.start(now);
+                hat.stop(now + 0.045);
+              }
+              beat++;
+            } catch (e) {}
+          }, 145);
+        }
+        stopKakusenLoop() {
+          if (this.kakusenTimer) {
+            clearInterval(this.kakusenTimer);
+            this.kakusenTimer = null;
+          }
         }
       }
 
@@ -838,6 +1009,7 @@
       const includeMeCheck = document.getElementById("includeMeCheck");
       const myNameInput = document.getElementById("myNameInput");
       const roundBadge = document.getElementById("roundBadge");
+      const baleStatus = document.getElementById("baleStatus");
       const progressDots = document.getElementById("progressDots");
       const machineWindow = document.getElementById("machineWindow");
       const actionBtn = document.getElementById("actionBtn");
@@ -873,9 +1045,21 @@
         activeTimeouts = [];
       }
 
+      function resetCabinetEffects() {
+        document.body.classList.remove("sakibale-flash", "shake-screen");
+        baleStatus.textContent = "";
+        baleStatus.classList.remove("hot");
+        const overlay = document.getElementById("pachinkoOverlay");
+        overlay.style.display = "none";
+        overlay.innerHTML = "";
+        overlay.className = "";
+      }
+
       function beginSlotSession() {
         abortRun = false;
         clearAllTimers();
+        resetCabinetEffects();
+        sfx.stopKakusenLoop();
         stepIndex = 0;
         currentRoundConfirmed = false;
         currentPicked = [];
@@ -982,6 +1166,7 @@
         });
       }
 
+      // 推しメン当選演出（ソロは暗転→虹色の扉が左右に開いてソロ確定！）
       function runOshiCutinAndWait(memberName, unitType) {
         return new Promise((resolve) => {
           if (abortRun) return resolve();
@@ -996,29 +1181,39 @@
           const caption = unitType === "solo" ? "ソロ確定！" : unitType === "trio" ? "トリオ確定！" : cfg.confirmText;
 
           if (level === 4) {
+            // 1. 重低音ドロップ＋完全暗転（無音1.05秒）
             sfx.playLowDrop();
             overlay.className = "dark-silence";
             overlay.innerHTML = "";
             overlay.style.display = "flex";
 
-            const t1 = setTimeout(() => {
+            const tDark = setTimeout(() => {
               if (abortRun) {
                 overlay.style.display = "none";
                 return resolve();
               }
-              overlay.className = "lv4";
+              // 2. 虹色の扉が左右に開いてソロ確定！
+              overlay.className = "rainbow-door-open";
               overlay.innerHTML = `
-                <div class="cutin-banner">
-                  <div class="cutin-main rainbow-solo">${caption}</div>
-                  <div class="cutin-name">👑 ${memberName} 👑</div>
+                <div class="door-stage">
+                  <div class="rainbow-door-left"></div>
+                  <div class="rainbow-door-right"></div>
+                  <div class="door-reveal">
+                    <div class="cutin-banner">
+                      <div class="cutin-main rainbow-solo">${caption}</div>
+                      <div class="cutin-name">👑 ${memberName} 👑</div>
+                    </div>
+                  </div>
                 </div>
               `;
-              sfx.playAggressiveFlash(4, () => {
+              sfx.playRainbowDoorBlast(4, () => {
                 overlay.style.display = "none";
+                overlay.innerHTML = "";
+                sfx.startKakusenLoop();
                 resolve();
               });
-            }, 800);
-            activeTimeouts.push(t1);
+            }, 1050);
+            activeTimeouts.push(tDark);
           } else {
             overlay.className = "lv" + level;
             overlay.innerHTML = `
@@ -1028,8 +1223,9 @@
               </div>
             `;
             overlay.style.display = "flex";
-            sfx.playAggressiveFlash(level, () => {
+            sfx.playRainbowDoorBlast(level, () => {
               overlay.style.display = "none";
+              overlay.innerHTML = "";
               resolve();
             });
           }
@@ -1050,7 +1246,7 @@
           el.querySelector(".r-nm").textContent = rand.name;
           tick++;
           if (tick % 2 === 0) sfx.playTick();
-        }, 45);
+        }, 42);
         activeIntervals.push(id);
         return id;
       }
@@ -1084,6 +1280,9 @@
         actionBtn.disabled = true;
         document.getElementById("backToSetupBtn").disabled = true;
         stopBtn.style.display = "block";
+        document.body.classList.remove("sakibale-flash");
+        baleStatus.textContent = "";
+        baleStatus.classList.remove("hot");
 
         const cfg = SHOWS[stepIndex];
         const fullPool = getPool();
@@ -1107,6 +1306,17 @@
           multi: currentPicked.slice(4)
         };
 
+        // レバーオン先バレ判定（推しが含まれる回で55%発動）
+        const hasOshiInRound = Boolean(
+          oshiName && currentPicked.some((m) => m.name === oshiName && !m.isMe)
+        );
+        if (hasOshiInRound && Math.random() < 0.55) {
+          document.body.classList.add("sakibale-flash");
+          baleStatus.textContent = "🚨 ポキュン！！先バレ発動 🚨";
+          baleStatus.classList.add("hot");
+          sfx.playSakibale();
+        }
+
         const tempResults = results[stepIndex];
         results[stepIndex] = null;
         renderCurrentMachine();
@@ -1119,8 +1329,8 @@
           const el = reelEls[i];
           const member = currentPicked[i];
           const isOshi = Boolean(oshiName && member.name === oshiName && !member.isMe);
-          const baseTime = i === 0 ? 520 : 340;
-          const spinTime = isOshi ? baseTime * 2.2 : baseTime;
+          const baseTime = i === 0 ? 540 : 340;
+          const spinTime = isOshi ? baseTime * 2.3 : baseTime;
 
           const intervalId = startReelSpin(el, fullPool, isOshi);
           await waitMs(spinTime);
@@ -1136,6 +1346,7 @@
         }
 
         clearAllTimers();
+        document.body.classList.remove("sakibale-flash");
         isSpinning = false;
         actionBtn.disabled = false;
         document.getElementById("backToSetupBtn").disabled = false;
@@ -1152,19 +1363,24 @@
         const valid = results.filter((r) => r !== null);
         const card = document.getElementById("resultListCard");
         card.innerHTML = `<span class="label">📋 抽選結果一覧</span>` + valid.map((r) => {
-          const fmt = (arr) => arr.map((m) => {
+          const allInShow = [r.solo, ...r.trio, ...r.multi];
+          const isOshiSolo = Boolean(oshiName && r.solo.name === oshiName && !r.solo.isMe);
+          const hasAnyOshi = Boolean(oshiName && allInShow.some((m) => m.name === oshiName && !m.isMe));
+
+          const fmt = (arr, isSoloBand) => arr.map((m) => {
             const isOshi = Boolean(oshiName && m.name === oshiName && !m.isMe);
             if (m.isMe) return `<strong style="color:#34d399;">★${m.name}</strong>`;
+            if (isOshi && isSoloBand) return `<strong style="color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,0.9);">🌈👑${m.name}（ソロ神引き！）</strong>`;
             if (isOshi) return `<strong style="color:#fbbf24;">👑${m.name}</strong>`;
             return m.name;
           }).join("・");
 
           return `
-            <div class="result-show-card">
-              <div class="result-show-title">🎤 ${r.title}</div>
-              <div class="result-line"><span class="c-solo" style="font-weight:800;">ソロ：</span>${fmt([r.solo])}</div>
-              <div class="result-line"><span class="c-trio" style="font-weight:800;">トリオ：</span>${fmt(r.trio)}</div>
-              <div class="result-line"><span class="c-multi" style="font-weight:800;">${r.multiLabel}：</span>${fmt(r.multi)}</div>
+            <div class="result-show-card ${hasAnyOshi ? "oshi-hit" : ""}">
+              <div class="result-show-title">🎤 ${r.title}${isOshiSolo ? " ⚡ 推しソロ確定！" : ""}</div>
+              <div class="result-line"><span class="c-solo" style="font-weight:800;">ソロ：</span>${fmt([r.solo], true)}</div>
+              <div class="result-line"><span class="c-trio" style="font-weight:800;">トリオ：</span>${fmt(r.trio, false)}</div>
+              <div class="result-line"><span class="c-multi" style="font-weight:800;">${r.multiLabel}：</span>${fmt(r.multi, false)}</div>
             </div>
           `;
         }).join("");
@@ -1207,15 +1423,16 @@
 
           valid.forEach((show, idx) => {
             const boxY = startY + idx * 265;
-            ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+            const isOshiSolo = Boolean(oshiName && show.solo.name === oshiName && !show.solo.isMe);
+            ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
             ctx.fillRect(48, boxY, W - 96, 245);
-            ctx.strokeStyle = "#334155";
-            ctx.lineWidth = 3;
+            ctx.strokeStyle = isOshiSolo ? "#fbbf24" : "#334155";
+            ctx.lineWidth = isOshiSolo ? 5 : 3;
             ctx.strokeRect(48, boxY, W - 96, 245);
 
             ctx.fillStyle = "#fde047";
             ctx.font = "900 28px sans-serif";
-            ctx.fillText("🎤 " + show.title, 72, boxY + 42);
+            ctx.fillText("🎤 " + show.title + (isOshiSolo ? "  👑推しソロ確定！" : ""), 72, boxY + 42);
 
             const drawRow = (label, color, members, y) => {
               ctx.fillStyle = color;
@@ -1248,7 +1465,11 @@
       document.getElementById("soundToggle").addEventListener("click", function () {
         sfx.enabled = !sfx.enabled;
         this.textContent = sfx.enabled ? "🔊 効果音 ON" : "🔇 効果音 OFF";
-        if (sfx.enabled) sfx.playStop(false);
+        if (!sfx.enabled) {
+          sfx.stopKakusenLoop();
+        } else {
+          sfx.playStop(false);
+        }
       });
 
       includeMeCheck.addEventListener("change", () => {
@@ -1259,20 +1480,27 @@
       document.getElementById("goSlotBtn").addEventListener("click", beginSlotSession);
       document.getElementById("redrawBtn").addEventListener("click", beginSlotSession);
       document.getElementById("backToSetupBtn").addEventListener("click", () => {
-        if (!isSpinning) gotoScreen(screenSetup);
+        if (!isSpinning) {
+          sfx.stopKakusenLoop();
+          gotoScreen(screenSetup);
+        }
       });
       document.getElementById("restartSetupBtn").addEventListener("click", () => {
-        if (!isSpinning) gotoScreen(screenSetup);
+        if (!isSpinning) {
+          sfx.stopKakusenLoop();
+          gotoScreen(screenSetup);
+        }
       });
 
       stopBtn.addEventListener("click", () => {
         if (!isSpinning || !currentPicked.length) return;
         abortRun = true;
         clearAllTimers();
-        document.getElementById("pachinkoOverlay").style.display = "none";
+        resetCabinetEffects();
 
         const oshiName = oshiSelect.value;
         const reelEls = Array.from(machineWindow.querySelectorAll(".reel"));
+        let hitSoloOshi = false;
         reelEls.forEach((el, idx) => {
           const m = currentPicked[idx];
           el.classList.remove("spinning", "oshi-long-spin");
@@ -1281,6 +1509,7 @@
           if (m.isMe) el.classList.add("is-me");
           if (isOshi) {
             el.classList.add("is-oshi");
+            if (idx === 0) hitSoloOshi = true;
             if (!el.querySelector(".oshi-mark")) {
               el.insertAdjacentHTML("afterbegin", '<span class="oshi-mark">推し</span>');
             }
@@ -1289,6 +1518,9 @@
           el.querySelector(".r-nm").textContent = m.name;
         });
 
+        if (hitSoloOshi) {
+          sfx.startKakusenLoop();
+        }
         sfx.playStop(true);
         isSpinning = false;
         actionBtn.disabled = false;
@@ -1309,8 +1541,11 @@
           stepIndex++;
           currentRoundConfirmed = false;
           currentPicked = [];
+          baleStatus.textContent = "";
+          baleStatus.classList.remove("hot");
           renderCurrentMachine();
         } else {
+          sfx.stopKakusenLoop();
           renderResultList();
           gotoScreen(screenResult);
         }
