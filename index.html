@@ -16,7 +16,7 @@
       --cyan: #22d3ee;
       --green: #34d399;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; touch-action: manipulation; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       background: radial-gradient(circle at top, #24184d 0%, var(--bg) 68%);
@@ -29,7 +29,7 @@
       animation: screenShake 0.6s cubic-bezier(.36,.07,.19,.97) both;
     }
     body.sakibale-flash .cabinet {
-      box-shadow: 0 0 36px rgba(255, 30, 80, 0.95), inset 0 0 24px rgba(255, 30, 80, 0.55);
+      box-shadow: 0 0 38px rgba(255, 30, 80, 0.95), inset 0 0 26px rgba(255, 30, 80, 0.55);
       border-color: #ff2a5f;
       animation: sakibalePulse 0.12s infinite alternate;
     }
@@ -51,13 +51,12 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .brand p { font-size: 0.72rem; color: var(--muted); }
     .sound-btn {
       background: var(--panel);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 999px;
-      padding: 6px 11px;
+      padding: 7px 12px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
@@ -74,10 +73,10 @@
       box-shadow: 0 14px 32px rgba(0,0,0,0.5);
     }
     .label {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--cyan);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       display: block;
     }
     .box {
@@ -170,7 +169,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .round-badge {
       background: rgba(255, 30, 122, 0.2);
@@ -181,20 +180,6 @@
       padding: 5px 12px;
       border-radius: 999px;
     }
-    .bale-status {
-      min-height: 22px;
-      font-size: 0.75rem;
-      font-weight: 900;
-      text-align: center;
-      margin-bottom: 8px;
-      color: #fda4af;
-      letter-spacing: 0.04em;
-    }
-    .bale-status.hot {
-      color: #fef08a;
-      text-shadow: 0 0 12px rgba(255, 30, 122, 0.95);
-    }
-
     .progress-dots {
       display: flex;
       gap: 5px;
@@ -343,7 +328,6 @@
       display: none;
     }
 
-    /* パチンコ・ドパガキ演出オーバーレイ */
     #pachinkoOverlay {
       position: fixed;
       inset: 0;
@@ -505,7 +489,6 @@
       border: 1px dashed var(--cyan);
     }
     #previewBox img { max-width: 100%; border-radius: 8px; border: 1px solid #334155; margin-bottom: 8px; }
-    .preview-tip { font-size: 0.75rem; color: #7dd3fc; line-height: 1.45; }
     .bottom-nav { display: flex; gap: 8px; margin-top: 12px; }
     .bottom-nav button { flex: 1; }
 
@@ -546,15 +529,14 @@
     <header>
       <div class="brand">
         <h1>🌸 ひなフェス シャッフル大抽選会</h1>
-        <p id="headerSub">STEP 1 / 3 ： 抽選設定</p>
       </div>
-      <button type="button" class="sound-btn" id="soundToggle">🔊 効果音 ON</button>
+      <button type="button" class="sound-btn" id="soundToggle">🔊 ON</button>
     </header>
 
     <section class="screen active" id="screenSetup">
       <div class="card">
         <div class="box">
-          <span class="label" style="margin-bottom:0;">① 推しメン設定（当選でドパガキ演出）</span>
+          <span class="label" style="margin-bottom:0;">推しメン</span>
           <select id="oshiSelect">
             <option value="">推しを設定しない</option>
           </select>
@@ -562,16 +544,16 @@
 
         <div class="box" style="margin-bottom:14px;">
           <div class="row-between">
-            <span class="label" style="margin-bottom:0;">② 自分も抽選に入る</span>
+            <span class="label" style="margin-bottom:0;">自分も参加</span>
             <label class="switch">
               <input type="checkbox" id="includeMeCheck" />
               <span class="slider"></span>
             </label>
           </div>
-          <input type="text" id="myNameInput" placeholder="あなたの名前（例：〇〇）" maxlength="15" disabled />
+          <input type="text" id="myNameInput" placeholder="名前" maxlength="15" disabled />
         </div>
 
-        <button type="button" class="btn-go" id="goSlotBtn">🎰 スロットマシン画面へ進む</button>
+        <button type="button" class="btn-go" id="goSlotBtn">🎰 抽選画面へ</button>
       </div>
     </section>
 
@@ -579,10 +561,8 @@
       <div class="cabinet">
         <div class="cabinet-top">
           <span class="round-badge" id="roundBadge">1日目 1回目公演</span>
-          <button type="button" class="btn-sub" id="backToSetupBtn">⚙ 設定に戻る</button>
+          <button type="button" class="btn-sub" id="backToSetupBtn">⚙ 設定</button>
         </div>
-
-        <div class="bale-status" id="baleStatus"></div>
 
         <div class="progress-dots" id="progressDots">
           <div class="dot active"></div>
@@ -594,25 +574,24 @@
         <div class="machine-window" id="machineWindow"></div>
 
         <div class="lever-area">
-          <button type="button" class="btn-lever" id="actionBtn">🎰 抽選スタート</button>
-          <button type="button" class="btn-stop" id="stopBtn">⚡ すぐ確定</button>
+          <button type="button" class="btn-lever" id="actionBtn">🎰 スタート</button>
+          <button type="button" class="btn-stop" id="stopBtn">⚡ 確定</button>
         </div>
       </div>
     </section>
 
     <section class="screen" id="screenResult">
       <div class="card">
-        <span class="label">🎤 歌いたい曲・一言メモ（スクショ画像に反映）</span>
-        <input type="text" id="songInput" placeholder="このユニットで歌いたい曲・コメントを入力" maxlength="50" />
+        <span class="label">歌いたい曲・メモ</span>
+        <input type="text" id="songInput" placeholder="曲名・メモ" maxlength="50" />
 
         <div class="share-actions">
-          <button type="button" class="btn-img" id="makeImgBtn">📸 結果スクショ画像を生成＆共有</button>
-          <button type="button" class="btn-x" id="openXBtn">𝕏 X投稿画面を開く</button>
+          <button type="button" class="btn-img" id="makeImgBtn">📸 画像生成＆共有</button>
+          <button type="button" class="btn-x" id="openXBtn">𝕏 X投稿</button>
         </div>
 
         <div id="previewBox">
-          <img id="resultImg" alt="抽選結果スクショ画像" />
-          <p class="preview-tip">▲ 画像を長押しして「写真に保存」するか、「結果スクショ画像を生成＆共有」からXアプリを選んで画像付きで投稿できます。</p>
+          <img id="resultImg" alt="結果画像" />
         </div>
       </div>
 
@@ -620,7 +599,7 @@
 
       <div class="bottom-nav">
         <button type="button" class="btn-go" id="redrawBtn" style="margin-top:0;">↺ 再抽選</button>
-        <button type="button" class="btn-sub" id="restartSetupBtn">⚙ 設定変更</button>
+        <button type="button" class="btn-sub" id="restartSetupBtn">⚙ 設定</button>
       </div>
     </section>
   </div>
@@ -773,13 +752,12 @@
               gain.gain.setValueAtTime(0.26, now + i * 0.032);
               gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.032 + 0.18);
               osc.connect(gain);
-              gain.connect(shaper);
+              osc.connect(shaper);
               osc.start(now + i * 0.032);
               osc.stop(now + i * 0.032 + 0.2);
             });
           } catch (e) {}
         }
-        // レバーオン先バレ「ポキュン！」
         playSakibale() {
           if (!this.enabled) return;
           this.init();
@@ -799,12 +777,11 @@
             gain.gain.setValueAtTime(0.6, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
             osc.connect(gain);
-            gain.connect(shaper);
+            osc.connect(shaper);
             osc.start(now);
             osc.stop(now + 0.3);
           } catch (e) {}
         }
-        // 暗転前の重低音ドロップ
         playLowDrop() {
           if (!this.enabled) return;
           this.init();
@@ -819,12 +796,11 @@
             gain.gain.setValueAtTime(0.7, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
             osc.connect(gain);
-            gain.connect(this.ctx.destination);
+            osc.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 1.02);
           } catch (e) {}
         }
-        // 虹色の扉開放＆ドパガキ爆音（キュイン連打＋サイレン＋やまびこ）
         playRainbowDoorBlast(level, callback) {
           const finish = () => {
             if (callback) callback();
@@ -844,7 +820,6 @@
             const shaper = this.ctx.createWaveShaper();
             shaper.curve = this.makeHardClipCurve(level === 4 ? 1.0 : 0.78);
 
-            // ディレイ（やまびこ感）
             const delay = this.ctx.createDelay(0.5);
             delay.delayTime.setValueAtTime(0.11, now);
             const fb = this.ctx.createGain();
@@ -859,7 +834,6 @@
             delay.connect(master);
             master.connect(this.ctx.destination);
 
-            // 超重低音キック
             const kick = this.ctx.createOscillator();
             const kGain = this.ctx.createGain();
             kick.type = "sine";
@@ -872,7 +846,6 @@
             kick.start(now);
             kick.stop(now + 0.82);
 
-            // 高域クラッシュノイズ
             const len = Math.floor(this.ctx.sampleRate * dur);
             const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
             const ch = buf.getChannelData(0);
@@ -890,7 +863,6 @@
             nGain.connect(shaper);
             noise.start(now);
 
-            // キュイン連打
             const hits = level === 4 ? 11 : level === 3 ? 6 : level === 2 ? 4 : 3;
             const stepGap = level === 4 ? 0.11 : 0.12;
             for (let h = 0; h < hits; h++) {
@@ -908,7 +880,6 @@
               osc.stop(t + 0.11);
             }
 
-            // 脳汁サイレン
             if (level >= 3) {
               const siren = this.ctx.createOscillator();
               const sGain = this.ctx.createGain();
@@ -926,7 +897,6 @@
               siren.stop(now + 0.05 + sDur);
             }
 
-            // ファンファーレ和音
             const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093];
             chord.forEach((freq, idx) => {
               const osc = this.ctx.createOscillator();
@@ -944,7 +914,6 @@
           } catch (e) {}
           setTimeout(finish, Math.round(dur * 1000));
         }
-        // ソロ推し確定後の確変ビート
         startKakusenLoop() {
           this.stopKakusenLoop();
           if (!this.enabled) return;
@@ -1001,7 +970,6 @@
       let activeIntervals = [];
       let activeTimeouts = [];
 
-      const headerSub = document.getElementById("headerSub");
       const screenSetup = document.getElementById("screenSetup");
       const screenSlot = document.getElementById("screenSlot");
       const screenResult = document.getElementById("screenResult");
@@ -1009,11 +977,22 @@
       const includeMeCheck = document.getElementById("includeMeCheck");
       const myNameInput = document.getElementById("myNameInput");
       const roundBadge = document.getElementById("roundBadge");
-      const baleStatus = document.getElementById("baleStatus");
       const progressDots = document.getElementById("progressDots");
       const machineWindow = document.getElementById("machineWindow");
       const actionBtn = document.getElementById("actionBtn");
       const stopBtn = document.getElementById("stopBtn");
+
+      // Xアプリ内ブラウザ等での二重発火防止付きタップ登録
+      function bindTap(el, handler) {
+        let lastFire = 0;
+        const run = (e) => {
+          const now = Date.now();
+          if (now - lastFire < 260) return;
+          lastFire = now;
+          handler(e);
+        };
+        el.addEventListener("click", run);
+      }
 
       function populateOshiSelect() {
         while (oshiSelect.options.length > 1) {
@@ -1030,11 +1009,8 @@
       function gotoScreen(el) {
         [screenSetup, screenSlot, screenResult].forEach((s) => s.classList.remove("active"));
         el.classList.add("active");
-        if (el === screenSetup) headerSub.textContent = "STEP 1 / 3 ： 抽選設定";
-        if (el === screenSlot) headerSub.textContent = "STEP 2 / 3 ： スロット抽選";
-        if (el === screenResult) headerSub.textContent = "STEP 3 / 3 ： 結果一覧＆共有";
         try {
-          window.scrollTo({ top: 0, behavior: "auto" });
+          window.scrollTo(0, 0);
         } catch (e) {}
       }
 
@@ -1047,8 +1023,6 @@
 
       function resetCabinetEffects() {
         document.body.classList.remove("sakibale-flash", "shake-screen");
-        baleStatus.textContent = "";
-        baleStatus.classList.remove("hot");
         const overlay = document.getElementById("pachinkoOverlay");
         overlay.style.display = "none";
         overlay.innerHTML = "";
@@ -1130,22 +1104,22 @@
         actionBtn.classList.remove("next-mode", "finish-mode");
         if (currentRoundConfirmed) {
           if (stepIndex < SHOWS.length - 1) {
-            actionBtn.textContent = `▶ 次の回へ（${SHOWS[stepIndex + 1].title}）`;
+            actionBtn.textContent = `▶ 次へ（${SHOWS[stepIndex + 1].title}）`;
             actionBtn.classList.add("next-mode");
           } else {
-            actionBtn.textContent = "🎉 結果一覧を見る";
+            actionBtn.textContent = "🎉 結果へ";
             actionBtn.classList.add("finish-mode");
           }
         } else {
-          actionBtn.textContent = `🎰 ${cfg.title} を抽選スタート`;
+          actionBtn.textContent = `🎰 ${cfg.title} スタート`;
         }
       }
 
       function getPool() {
         const pool = MEMBERS.map((m) => ({ ...m }));
         if (includeMeCheck.checked) {
-          const myName = myNameInput.value.trim() || "あなた（新加入）";
-          pool.push({ group: "ハロプロ新加入", name: myName, isMe: true });
+          const myName = myNameInput.value.trim() || "あなた";
+          pool.push({ group: "新加入", name: myName, isMe: true });
         }
         return pool;
       }
@@ -1166,7 +1140,6 @@
         });
       }
 
-      // 推しメン当選演出（ソロは暗転→虹色の扉が左右に開いてソロ確定！）
       function runOshiCutinAndWait(memberName, unitType) {
         return new Promise((resolve) => {
           if (abortRun) return resolve();
@@ -1181,7 +1154,6 @@
           const caption = unitType === "solo" ? "ソロ確定！" : unitType === "trio" ? "トリオ確定！" : cfg.confirmText;
 
           if (level === 4) {
-            // 1. 重低音ドロップ＋完全暗転（無音1.05秒）
             sfx.playLowDrop();
             overlay.className = "dark-silence";
             overlay.innerHTML = "";
@@ -1192,7 +1164,6 @@
                 overlay.style.display = "none";
                 return resolve();
               }
-              // 2. 虹色の扉が左右に開いてソロ確定！
               overlay.className = "rainbow-door-open";
               overlay.innerHTML = `
                 <div class="door-stage">
@@ -1281,8 +1252,6 @@
         document.getElementById("backToSetupBtn").disabled = true;
         stopBtn.style.display = "block";
         document.body.classList.remove("sakibale-flash");
-        baleStatus.textContent = "";
-        baleStatus.classList.remove("hot");
 
         const cfg = SHOWS[stepIndex];
         const fullPool = getPool();
@@ -1306,14 +1275,12 @@
           multi: currentPicked.slice(4)
         };
 
-        // レバーオン先バレ判定（推しが含まれる回で55%発動）
+        // 文字表示なし・音とフラッシュのみの先バレ
         const hasOshiInRound = Boolean(
           oshiName && currentPicked.some((m) => m.name === oshiName && !m.isMe)
         );
         if (hasOshiInRound && Math.random() < 0.55) {
           document.body.classList.add("sakibale-flash");
-          baleStatus.textContent = "🚨 ポキュン！！先バレ発動 🚨";
-          baleStatus.classList.add("hot");
           sfx.playSakibale();
         }
 
@@ -1362,7 +1329,7 @@
         const oshiName = oshiSelect.value;
         const valid = results.filter((r) => r !== null);
         const card = document.getElementById("resultListCard");
-        card.innerHTML = `<span class="label">📋 抽選結果一覧</span>` + valid.map((r) => {
+        card.innerHTML = `<span class="label">結果一覧</span>` + valid.map((r) => {
           const allInShow = [r.solo, ...r.trio, ...r.multi];
           const isOshiSolo = Boolean(oshiName && r.solo.name === oshiName && !r.solo.isMe);
           const hasAnyOshi = Boolean(oshiName && allInShow.some((m) => m.name === oshiName && !m.isMe));
@@ -1370,14 +1337,14 @@
           const fmt = (arr, isSoloBand) => arr.map((m) => {
             const isOshi = Boolean(oshiName && m.name === oshiName && !m.isMe);
             if (m.isMe) return `<strong style="color:#34d399;">★${m.name}</strong>`;
-            if (isOshi && isSoloBand) return `<strong style="color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,0.9);">🌈👑${m.name}（ソロ神引き！）</strong>`;
+            if (isOshi && isSoloBand) return `<strong style="color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,0.9);">🌈👑${m.name}</strong>`;
             if (isOshi) return `<strong style="color:#fbbf24;">👑${m.name}</strong>`;
             return m.name;
           }).join("・");
 
           return `
             <div class="result-show-card ${hasAnyOshi ? "oshi-hit" : ""}">
-              <div class="result-show-title">🎤 ${r.title}${isOshiSolo ? " ⚡ 推しソロ確定！" : ""}</div>
+              <div class="result-show-title">🎤 ${r.title}${isOshiSolo ? " 👑" : ""}</div>
               <div class="result-line"><span class="c-solo" style="font-weight:800;">ソロ：</span>${fmt([r.solo], true)}</div>
               <div class="result-line"><span class="c-trio" style="font-weight:800;">トリオ：</span>${fmt(r.trio, false)}</div>
               <div class="result-line"><span class="c-multi" style="font-weight:800;">${r.multiLabel}：</span>${fmt(r.multi, false)}</div>
@@ -1415,7 +1382,7 @@
           if (song) {
             ctx.fillStyle = "#22d3ee";
             ctx.font = "700 28px sans-serif";
-            ctx.fillText("🎵 歌いたい曲 / メモ：" + song, 52, 134);
+            ctx.fillText("🎵 " + song, 52, 134);
           }
 
           const startY = song ? 168 : 130;
@@ -1432,7 +1399,7 @@
 
             ctx.fillStyle = "#fde047";
             ctx.font = "900 28px sans-serif";
-            ctx.fillText("🎤 " + show.title + (isOshiSolo ? "  👑推しソロ確定！" : ""), 72, boxY + 42);
+            ctx.fillText("🎤 " + show.title + (isOshiSolo ? " 👑" : ""), 72, boxY + 42);
 
             const drawRow = (label, color, members, y) => {
               ctx.fillStyle = color;
@@ -1462,9 +1429,9 @@
         });
       }
 
-      document.getElementById("soundToggle").addEventListener("click", function () {
+      bindTap(document.getElementById("soundToggle"), function () {
         sfx.enabled = !sfx.enabled;
-        this.textContent = sfx.enabled ? "🔊 効果音 ON" : "🔇 効果音 OFF";
+        this.textContent = sfx.enabled ? "🔊 ON" : "🔇 OFF";
         if (!sfx.enabled) {
           sfx.stopKakusenLoop();
         } else {
@@ -1477,22 +1444,22 @@
         if (includeMeCheck.checked && !myNameInput.value) myNameInput.focus();
       });
 
-      document.getElementById("goSlotBtn").addEventListener("click", beginSlotSession);
-      document.getElementById("redrawBtn").addEventListener("click", beginSlotSession);
-      document.getElementById("backToSetupBtn").addEventListener("click", () => {
+      bindTap(document.getElementById("goSlotBtn"), beginSlotSession);
+      bindTap(document.getElementById("redrawBtn"), beginSlotSession);
+      bindTap(document.getElementById("backToSetupBtn"), () => {
         if (!isSpinning) {
           sfx.stopKakusenLoop();
           gotoScreen(screenSetup);
         }
       });
-      document.getElementById("restartSetupBtn").addEventListener("click", () => {
+      bindTap(document.getElementById("restartSetupBtn"), () => {
         if (!isSpinning) {
           sfx.stopKakusenLoop();
           gotoScreen(screenSetup);
         }
       });
 
-      stopBtn.addEventListener("click", () => {
+      bindTap(stopBtn, () => {
         if (!isSpinning || !currentPicked.length) return;
         abortRun = true;
         clearAllTimers();
@@ -1533,7 +1500,7 @@
         updateActionButtonLabel();
       });
 
-      actionBtn.addEventListener("click", () => {
+      bindTap(actionBtn, () => {
         if (isSpinning) return;
         if (!currentRoundConfirmed) {
           startRoundSpin();
@@ -1541,8 +1508,6 @@
           stepIndex++;
           currentRoundConfirmed = false;
           currentPicked = [];
-          baleStatus.textContent = "";
-          baleStatus.classList.remove("hot");
           renderCurrentMachine();
         } else {
           sfx.stopKakusenLoop();
@@ -1551,11 +1516,8 @@
         }
       });
 
-      document.getElementById("makeImgBtn").addEventListener("click", async () => {
-        if (!results.some((r) => r !== null)) {
-          alert("先に抽選を回してください！");
-          return;
-        }
+      bindTap(document.getElementById("makeImgBtn"), async () => {
+        if (!results.some((r) => r !== null)) return;
         const blob = await buildResultBlob();
         const url = URL.createObjectURL(blob);
         document.getElementById("resultImg").src = url;
@@ -1573,10 +1535,10 @@
         }
       });
 
-      document.getElementById("openXBtn").addEventListener("click", () => {
+      bindTap(document.getElementById("openXBtn"), () => {
         const song = document.getElementById("songInput").value.trim();
         const text = song
-          ? "🌸ひなフェス シャッフル抽選結果！\n🎵歌いたい曲：『" + song + "』\n#ひなフェス #ハロプロ"
+          ? "🌸ひなフェス シャッフル抽選結果！\n🎵" + song + "\n#ひなフェス #ハロプロ"
           : "🌸ひなフェス シャッフル抽選結果！\n#ひなフェス #ハロプロ";
         window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
       });
