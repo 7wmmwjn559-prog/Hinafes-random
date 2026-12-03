@@ -723,38 +723,36 @@
             const now = this.ctx.currentTime;
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
-            osc.type = "square";
-            osc.frequency.setValueAtTime(820 + Math.random() * 380, now);
-            gain.gain.setValueAtTime(0.075, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(640 + Math.random() * 220, now);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
             osc.connect(gain);
             gain.connect(this.ctx.destination);
             osc.start(now);
-            osc.stop(now + 0.034);
+            osc.stop(now + 0.028);
           } catch (e) {}
         }
+        // リール停止音：耳に刺さらない控えめなトーンに調整
         playStop(isLast) {
           if (!this.enabled) return;
           this.init();
           if (!this.ctx) return;
           try {
             const now = this.ctx.currentTime;
-            const shaper = this.ctx.createWaveShaper();
-            shaper.curve = this.makeHardClipCurve(0.5);
-            shaper.connect(this.ctx.destination);
-
-            const notes = isLast ? [659.25, 987.77, 1318.51, 1975.53] : [880, 1318.51];
+            const notes = isLast ? [587.33, 880, 1174.66] : [659.25];
+            const vol = isLast ? 0.095 : 0.065;
             notes.forEach((freq, i) => {
               const osc = this.ctx.createOscillator();
               const gain = this.ctx.createGain();
-              osc.type = "sawtooth";
-              osc.frequency.setValueAtTime(freq, now + i * 0.032);
-              gain.gain.setValueAtTime(0.26, now + i * 0.032);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.032 + 0.18);
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, now + i * 0.035);
+              gain.gain.setValueAtTime(vol, now + i * 0.035);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.035 + 0.11);
               osc.connect(gain);
-              osc.connect(shaper);
-              osc.start(now + i * 0.032);
-              osc.stop(now + i * 0.032 + 0.2);
+              gain.connect(this.ctx.destination);
+              osc.start(now + i * 0.035);
+              osc.stop(now + i * 0.035 + 0.12);
             });
           } catch (e) {}
         }
@@ -777,7 +775,7 @@
             gain.gain.setValueAtTime(0.6, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
             osc.connect(gain);
-            osc.connect(shaper);
+            gain.connect(shaper);
             osc.start(now);
             osc.stop(now + 0.3);
           } catch (e) {}
@@ -796,7 +794,7 @@
             gain.gain.setValueAtTime(0.7, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
             osc.connect(gain);
-            osc.connect(this.ctx.destination);
+            gain.connect(this.ctx.destination);
             osc.start(now);
             osc.stop(now + 1.02);
           } catch (e) {}
@@ -982,7 +980,6 @@
       const actionBtn = document.getElementById("actionBtn");
       const stopBtn = document.getElementById("stopBtn");
 
-      // Xアプリ内ブラウザ等での二重発火防止付きタップ登録
       function bindTap(el, handler) {
         let lastFire = 0;
         const run = (e) => {
@@ -1275,7 +1272,6 @@
           multi: currentPicked.slice(4)
         };
 
-        // 文字表示なし・音とフラッシュのみの先バレ
         const hasOshiInRound = Boolean(
           oshiName && currentPicked.some((m) => m.name === oshiName && !m.isMe)
         );
